@@ -33,6 +33,41 @@ create table if not exists public.social_profiles (
   handle text not null default '',
   profile_url text not null,
   icon_key text not null default 'link',
+  custom_icon_url text not null default '',
+  enabled boolean not null default true,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.social_profiles
+  add column if not exists custom_icon_url text not null default '';
+
+-- 2b. EDUCATION ITEMS
+create table if not exists public.education_items (
+  id uuid primary key default gen_random_uuid(),
+  institution text not null,
+  program text not null default '',
+  start_date text not null default '',
+  end_date text not null default '',
+  is_current boolean not null default false,
+  description text not null default '',
+  enabled boolean not null default true,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- 2c. CERTIFICATES, DEGREES & ACHIEVEMENTS
+create table if not exists public.certificates (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  issuer text not null default '',
+  category text not null default 'Certificate' check (category in ('Certificate', 'Degree', 'Achievement')),
+  issue_date text not null default '',
+  credential_url text not null default '',
+  image_url text not null default '',
+  description text not null default '',
   enabled boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
@@ -63,6 +98,8 @@ create table if not exists public.work_items (
 alter table public.site_settings enable row level security;
 alter table public.social_profiles enable row level security;
 alter table public.work_items enable row level security;
+alter table public.education_items enable row level security;
+alter table public.certificates enable row level security;
 
 -- Public read-only policies
 drop policy if exists "Public read site_settings" on public.site_settings;
@@ -83,6 +120,18 @@ create policy "Public read published work_items"
   to anon
   using (status = 'published');
 
+drop policy if exists "Public read enabled education_items" on public.education_items;
+create policy "Public read enabled education_items"
+  on public.education_items for select
+  to anon
+  using (enabled = true);
+
+drop policy if exists "Public read enabled certificates" on public.certificates;
+create policy "Public read enabled certificates"
+  on public.certificates for select
+  to anon
+  using (enabled = true);
+
 -- Authenticated admin full-access policies
 drop policy if exists "Admin full access site_settings" on public.site_settings;
 create policy "Admin full access site_settings"
@@ -101,6 +150,20 @@ create policy "Admin full access social_profiles"
 drop policy if exists "Admin full access work_items" on public.work_items;
 create policy "Admin full access work_items"
   on public.work_items for all
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Admin full access education_items" on public.education_items;
+create policy "Admin full access education_items"
+  on public.education_items for all
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Admin full access certificates" on public.certificates;
+create policy "Admin full access certificates"
+  on public.certificates for all
   to authenticated
   using (true)
   with check (true);
@@ -132,6 +195,11 @@ create policy "Admin delete portfolio images"
 insert into public.site_settings (id, brand_name)
 values (1, 'Muhammad Omer Tech Wala')
 on conflict (id) do nothing;
+
+-- 6b. SEED INITIAL EDUCATION (Rehan School)
+insert into public.education_items (institution, program, start_date, end_date, is_current, description, enabled, sort_order)
+select 'Rehan School', '', '', '', false, '', true, 1
+where not exists (select 1 from public.education_items);
 
 -- 7. SEED INITIAL 4 SOCIAL PROFILES (only if table is empty)
 insert into public.social_profiles (platform, handle, profile_url, icon_key, enabled, sort_order)
