@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Muhammad Omer Tech Wala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans antialiased">
+
+  <!-- Config Missing Banner -->
+  <div id="config-warning" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-3 text-sm text-amber-900">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><strong>Setup required:</strong> Add your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>config.js</code>, then run <code>supabase-setup.sql</code> in Supabase.</span>
+    </div>
+  </div>
+
+  <!-- Login View -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-7 sm:p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold">MO</span>
+        <div>
+          <h1 class="font-display text-lg font-bold text-slate-900">Admin Sign In</h1>
+          <p class="text-xs text-slate-500">Muhammad Omer Tech Wala</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1">Admin Email</label>
+          <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.com"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+        <button id="login-submit" type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors">
+          Sign In
+        </button>
+      </form>
+      <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+        <a href="./index.html" class="text-xs font-medium text-slate-500 hover:text-slate-800">&larr; Back to public portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold">MO</span>
+          <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Admin Dashboard</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="./index.html" target="_blank" rel="noopener noreferrer"
+             class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+            View Site
+          </a>
+          <button id="logout-btn" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-red-600 transition-colors">
+            Log Out
+          </button>
+        </div>
+      </div>
+      <!-- Tabs -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-6 border-t border-slate-100 text-sm font-medium">
+        <button type="button" data-tab="work" class="tab-btn py-3 border-b-2 border-blue-600 text-blue-600">Work Items</button>
+        <button type="button" data-tab="socials" class="tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900">Social Profiles</button>
+        <button type="button" data-tab="settings" class="tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900">Site Settings</button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <!-- Global Status Toast -->
+      <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-slate-900"></div>
+
+      <!-- TAB 1: WORK ITEMS -->
+      <section id="tab-work" class="space-y-6">
+        <!-- Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <p class="text-xs font-medium text-slate-500">Total Work Entries</p>
+            <p id="stat-total" class="font-display text-2xl font-bold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <p class="text-xs font-medium text-slate-500">Published (Live)</p>
+            <p id="stat-published" class="font-display text-2xl font-bold text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <p class="text-xs font-medium text-slate-500">Draft / Unpublished</p>
+            <p id="stat-draft" class="font-display text-2xl font-bold text-amber-600 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Migration Warnings Summary -->
+        <div id="warnings-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">
+          <strong>Review Needed:</strong> <span id="warnings-count">0</span> entries have migration or link warnings. Review and fix them before publishing.
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display text-xl font-bold text-slate-900">Manage Work</h2>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+              <span>Import Backup JSON</span>
+              <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="add-work-btn" type="button"
+                    class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition-colors">
+              + Add New Work
+            </button>
+          </div>
+        </div>
+
+        <!-- Work Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr>
+                  <th class="px-4 py-3">Order</th>
+                  <th class="px-4 py-3">Title</th>
+                  <th class="px-4 py-3">Type</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3">Notes</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="work-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SOCIAL PROFILES -->
+      <section id="tab-socials" class="hidden space-y-6">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-900">Social Profiles</h2>
+            <p class="text-sm text-slate-500">Only enabled profiles appear on your public website.</p>
+          </div>
+          <button id="add-social-btn" type="button"
+                  class="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
+            + Add Social
+          </button>
+        </div>
+        <div id="socials-admin-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: SITE SETTINGS -->
+      <section id="tab-settings" class="hidden max-w-2xl space-y-6">
+        <div>
+          <h2 class="font-display text-xl font-bold text-slate-900">Site Settings</h2>
+          <p class="text-sm text-slate-500">Configure your hero message, About text, and Linktree Contact URL.</p>
+        </div>
+
+        <form id="settings-form" class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Brand Name</label>
+            <input id="set-brand" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Hero Heading</label>
+            <input id="set-hero-heading" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Hero Subtitle</label>
+            <textarea id="set-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">About Text</label>
+            <textarea id="set-about" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">
+              Linktree URL <span class="text-xs text-slate-400">(Used for all public Contact buttons)</span>
+            </label>
+            <input id="set-linktree" type="url" placeholder="https://linktr.ee/your-username" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <p id="linktree-hint" class="hidden text-xs text-amber-700 mt-1">Contact buttons are hidden on the public site until you add a valid Linktree URL.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">SEO Title</label>
+              <input id="set-seo-title" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">SEO Description</label>
+              <input id="set-seo-desc" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div class="pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors">
+              Save Settings
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Work Editor + Live Preview Modal -->
+  <div id="work-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-start justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full my-6 overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modal-title" class="font-display text-lg font-bold text-slate-900">Edit Work Item</h3>
+        <button id="close-modal-btn" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <form id="work-form" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <input id="w-id" type="hidden" />
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Type</label>
+              <select id="w-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="project">Project</option>
+                <option value="product">Product</option>
+                <option value="link">Link</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+              <input id="w-category" type="text" placeholder="Webapp, Tools, Game..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Title *</label>
+            <input id="w-title" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+            <textarea id="w-desc" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Destination URL</label>
+            <input id="w-dest" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <p id="w-url-warning" class="hidden text-xs text-amber-700 mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Source Code URL (optional)</label>
+            <input id="w-src" type="url" placeholder="https://github.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Screenshot / Image URL</label>
+            <div class="flex gap-2">
+              <input id="w-img" type="url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 flex items-center">
+                Upload
+                <input id="w-img-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Sort Order</label>
+              <input id="w-order" type="number" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+              <select id="w-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="draft">Draft (Private)</option>
+                <option value="published">Published (Public)</option>
+                <option value="unpublished">Unpublished (Hidden)</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+            <input id="w-featured" type="checkbox" class="rounded border-slate-300" />
+            <span>Feature on Home page (when published)</span>
+          </label>
+          <div id="w-migration-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+            <strong>Migration Note:</strong> <span id="w-migration-text"></span>
+            <label class="mt-2 flex items-center gap-1.5 font-medium">
+              <input id="w-clear-warning" type="checkbox" /> Clear this warning after fixing
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="flex flex-col justify-between bg-slate-50 rounded-2xl border border-slate-200 p-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Live Visitor Preview</p>
+            <div id="live-preview-card" class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm"></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <button id="w-delete-btn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
+            <div class="flex items-center gap-2 ml-auto">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600">Save</button>
+              <button id="w-publish-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">Publish Now</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Social Modal -->
+  <div id="social-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-bold text-slate-900">Social Profile</h3>
+        <button id="close-social-modal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="social-form" class="space-y-3.5">
+        <input id="s-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Platform Name *</label>
+          <input id="s-platform" type="text" required placeholder="YouTube, GitHub, X..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Handle / Label</label>
+          <input id="s-handle" type="text" placeholder="@MuhammadOmerTechWala" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Profile URL *</label>
+          <input id="s-url" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Icon Key</label>
+            <select id="s-icon" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <option value="facebook">Facebook</option>
+              <option value="youtube">YouTube</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="instagram">Instagram</option>
+              <option value="link">Generic Link</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Sort Order</label>
+            <input id="s-order" type="number" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+          <input id="s-enabled" type="checkbox" checked class="rounded border-slate-300" />
+          <span>Enabled on public site</span>
+        </label>
+        <div class="pt-3 flex justify-end gap-2">
+          <button id="s-delete-btn" type="button" class="hidden mr-auto px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cfg = window.PORTFOLIO_CONFIG || {};
+      const configured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
+        !cfg.SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+        !cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+
+      if (!configured) {
+        document.getElementById('config-warning').classList.remove('hidden');
+        return;
+      }
+
+      const supabase = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+      let workItems = [];
+      let socialItems = [];
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function safeHttpUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        try {
+          const u = new URL(url.trim());
+          return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
+        } catch { return ''; }
+      }
+
+      function stripHtml(html) {
+        const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function showToast(msg, isError) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white ${isError ? 'bg-red-600' : 'bg-slate-900'}`;
+        t.classList.remove('hidden');
+        setTimeout(() => t.classList.add('hidden'), 3200);
+      }
+
+      // Auth state
+      async function checkSession() {
+        const { data: { session } } = await supabase.auth.getSession();
+        const loggedIn = Boolean(session);
+        document.getElementById('login-view').classList.toggle('hidden', loggedIn);
+        document.getElementById('dashboard-view').classList.toggle('hidden', !loggedIn);
+        if (loggedIn) await loadAll();
+      }
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('login-error');
+        errBox.classList.add('hidden');
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+          errBox.textContent = error.message;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        await checkSession();
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        await checkSession();
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const active = b.dataset.tab === tab;
+            b.className = active ? 'tab-btn py-3 border-b-2 border-blue-600 text-blue-600' : 'tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900';
+          });
+          ['work', 'socials', 'settings'].forEach((t) => {
+            document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+          });
+        });
+      });
+
+      async function loadAll() {
+        const [wRes, sRes, setRes] = await Promise.all([
+          supabase.from('work_items').select('*').order('sort_order', { ascending: true }),
+          supabase.from('social_profiles').select('*').order('sort_order', { ascending: true }),
+          supabase.from('site_settings').select('*').eq('id', 1).maybeSingle()
+        ]);
+        workItems = wRes.data || [];
+        socialItems = sRes.data || [];
+        renderWorkTable();
+        renderSocialsList();
+        if (setRes.data) fillSettings(setRes.data);
+      }
+
+      function renderWorkTable() {
+        const published = workItems.filter((i) => i.status === 'published').length;
+        const drafts = workItems.length - published;
+        const warnings = workItems.filter((i) => i.migration_warning).length;
+
+        document.getElementById('stat-total').textContent = String(workItems.length);
+        document.getElementById('stat-published').textContent = String(published);
+        document.getElementById('stat-draft').textContent = String(drafts);
+        document.getElementById('warnings-count').textContent = String(warnings);
+        document.getElementById('warnings-banner').classList.toggle('hidden', warnings === 0);
+
+        const tbody = document.getElementById('work-table-body');
+        if (!workItems.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">No work items yet. Add one or import your backup JSON.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = workItems.map((item) => {
+          const badge = item.status === 'published'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : item.status === 'unpublished'
+              ? 'bg-slate-100 text-slate-600 border-slate-200'
+              : 'bg-amber-50 text-amber-700 border-amber-200';
+          const toggleLabel = item.status === 'published' ? 'Unpublish' : 'Publish';
+          return `
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-4 py-3 text-slate-500">${escapeHtml(item.sort_order)}</td>
+              <td class="px-4 py-3 font-medium text-slate-900">
+                ${escapeHtml(item.title)}
+                ${item.featured ? '<span class="ml-1.5 text-xs text-blue-600 font-semibold">(Featured)</span>' : ''}
+              </td>
+              <td class="px-4 py-3 capitalize text-slate-600">${escapeHtml(item.type)}</td>
+              <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border capitalize ${badge}">${escapeHtml(item.status)}</span></td>
+              <td class="px-4 py-3 text-xs ${item.migration_warning ? 'text-amber-700 font-medium' : 'text-slate-400'}">
+                ${item.migration_warning ? 'Needs review' : 'OK'}
+              </td>
+              <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                <button type="button" data-edit="${escapeHtml(item.id)}" class="text-xs font-semibold text-blue-600 hover:underline">Edit</button>
+                <button type="button" data-toggle="${escapeHtml(item.id)}" class="text-xs font-semibold text-slate-700 hover:underline">${toggleLabel}</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-edit]').forEach((b) => {
+          b.addEventListener('click', () => openWorkModal(workItems.find((i) => i.id === b.dataset.edit)));
+        });
+        tbody.querySelectorAll('[data-toggle]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const item = workItems.find((i) => i.id === b.dataset.toggle);
+            if (!item) return;
+            const nextStatus = item.status === 'published' ? 'unpublished' : 'published';
+            if (nextStatus === 'published' && item.migration_warning && !confirm(`Warning on "${item.title}":\n${item.migration_warning}\n\nPublish anyway?`)) return;
+            const { error } = await supabase.from('work_items').update({ status: nextStatus, updated_at: new Date().toISOString() }).eq('id', item.id);
+            if (error) return showToast(error.message, true);
+            showToast(`Marked as ${nextStatus}`);
+            await loadAll();
+          });
+        });
+      }
+
+      // Live preview in modal
+      function updatePreview() {
+        const type = document.getElementById('w-type').value;
+        const cat = document.getElementById('w-category').value.trim();
+        const title = document.getElementById('w-title').value.trim() || 'Untitled Work';
+        const desc = document.getElementById('w-desc').value.trim() || 'Short description will appear here.';
+        const dest = safeHttpUrl(document.getElementById('w-dest').value);
+        const src = safeHttpUrl(document.getElementById('w-src').value);
+        const img = safeHttpUrl(document.getElementById('w-img').value);
+
+        const rawDest = document.getElementById('w-dest').value.trim();
+        const urlWarn = document.getElementById('w-url-warning');
+        if (rawDest && !dest) {
+          urlWarn.textContent = 'Invalid URL (must start with http:// or https://).';
+          urlWarn.classList.remove('hidden');
+        } else if (rawDest.includes('/editor/') || rawDest.includes('fbclid=')) {
+          urlWarn.textContent = 'Tip: URL contains /editor/ or fbclid= tracking. Consider cleaning it.';
+          urlWarn.classList.remove('hidden');
+        } else {
+          urlWarn.classList.add('hidden');
+        }
+
+        const actionLabel = type === 'product' ? 'Visit Product' : type === 'link' ? 'Visit Link' : 'Open Project';
+        document.getElementById('live-preview-card').innerHTML = `
+          ${img ? `<img src="${escapeHtml(img)}" alt="Preview" class="w-full aspect-video object-cover border-b border-slate-100" />` : '<div class="w-full aspect-video bg-slate-100 flex items-center justify-center text-xs text-slate-400">No screenshot</div>'}
+          <div class="p-4">
+            <div class="flex gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 capitalize">${escapeHtml(type)}</span>
+              ${cat ? `<span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-600">${escapeHtml(cat)}</span>` : ''}
+            </div>
+            <h4 class="font-display font-bold text-slate-900">${escapeHtml(title)}</h4>
+            <p class="text-xs text-slate-600 mt-1.5">${escapeHtml(desc)}</p>
+            ${(dest || src) ? `<div class="mt-4 pt-3 border-t border-slate-100 flex gap-2">
+              ${dest ? `<span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">${actionLabel}</span>` : ''}
+              ${src ? '<span class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700">Source Code</span>' : ''}
+            </div>` : ''}
+          </div>
+        `;
+      }
+
+      ['w-type', 'w-category', 'w-title', 'w-desc', 'w-dest', 'w-src', 'w-img'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updatePreview);
+      });
+
+      function openWorkModal(item) {
+        const isEdit = Boolean(item);
+        document.getElementById('modal-title').textContent = isEdit ? 'Edit Work Item' : 'Add New Work';
+        document.getElementById('w-id').value = item?.id || '';
+        document.getElementById('w-type').value = item?.type || 'project';
+        document.getElementById('w-category').value = item?.category || '';
+        document.getElementById('w-title').value = item?.title || '';
+        document.getElementById('w-desc').value = item?.description || '';
+        document.getElementById('w-dest').value = item?.destination_url || '';
+        document.getElementById('w-src').value = item?.source_code_url || '';
+        document.getElementById('w-img').value = item?.image_url || '';
+        document.getElementById('w-order').value = item?.sort_order ?? (workItems.length + 1);
+        document.getElementById('w-status').value = item?.status || 'draft';
+        document.getElementById('w-featured').checked = Boolean(item?.featured);
+        document.getElementById('w-clear-warning').checked = false;
+
+        const mBox = document.getElementById('w-migration-box');
+        if (item?.migration_warning) {
+          document.getElementById('w-migration-text').textContent = item.migration_warning;
+          mBox.classList.remove('hidden');
+        } else {
+          mBox.classList.add('hidden');
+        }
+
+        document.getElementById('w-delete-btn').classList.toggle('hidden', !isEdit);
+        updatePreview();
+        document.getElementById('work-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('add-work-btn').addEventListener('click', () => openWorkModal(null));
+      document.getElementById('close-modal-btn').addEventListener('click', () => document.getElementById('work-modal').classList.add('hidden'));
+
+      // Image upload to Supabase Storage
+      document.getElementById('w-img-upload').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) {
+          return showToast('Please choose an image file under 5 MB.', true);
+        }
+        const path = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error } = await supabase.storage.from('portfolio-images').upload(path, file);
+        if (error) return showToast(error.message, true);
+        const { data } = supabase.storage.from('portfolio-images').getPublicUrl(path);
+        document.getElementById('w-img').value = data.publicUrl;
+        updatePreview();
+        showToast('Image uploaded!');
+      });
+
+      async function saveWork(forcedStatus) {
+        const id = document.getElementById('w-id').value;
+        const payload = {
+          type: document.getElementById('w-type').value,
+          category: document.getElementById('w-category').value.trim(),
+          title: document.getElementById('w-title').value.trim(),
+          description: document.getElementById('w-desc').value.trim(),
+          destination_url: document.getElementById('w-dest').value.trim(),
+          source_code_url: document.getElementById('w-src').value.trim(),
+          image_url: document.getElementById('w-img').value.trim(),
+          sort_order: Number(document.getElementById('w-order').value || 0),
+          status: forcedStatus || document.getElementById('w-status').value,
+          featured: document.getElementById('w-featured').checked,
+          updated_at: new Date().toISOString()
+        };
+        if (document.getElementById('w-clear-warning').checked) payload.migration_warning = '';
+
+        const res = id
+          ? await supabase.from('work_items').update(payload).eq('id', id)
+          : await supabase.from('work_items').insert([payload]);
+
+        if (res.error) return showToast(res.error.message, true);
+        document.getElementById('work-modal').classList.add('hidden');
+        showToast(forcedStatus === 'published' ? 'Published!' : 'Saved!');
+        await loadAll();
+      }
+
+      document.getElementById('work-form').addEventListener('submit', (e) => { e.preventDefault(); saveWork(); });
+      document.getElementById('w-publish-btn').addEventListener('click', () => {
+        if (confirm('Publish this entry to the public website?')) saveWork('published');
+      });
+      document.getElementById('w-delete-btn').addEventListener('click', async () => {
+        const id = document.getElementById('w-id').value;
+        if (!id || !confirm('Permanently delete this work item?')) return;
+        const { error } = await supabase.from('work_items').delete().eq('id', id);
+        if (error) return showToast(error.message, true);
+        document.getElementById('work-modal').classList.add('hidden');
+        showToast('Deleted');
+        await loadAll();
+      });
+
+      // Backup JSON importer (for rehan-project-backup-2026-12-12(1).json)
+      document.getElementById('backup-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const json = JSON.parse(await file.text());
+          const rows = (json.projects || []).map((p) => {
+            const warnings = [];
+            if (p.id === 8) warnings.push('CRITICAL: Description describes a To-Do List app.');
+            if (p.id === 10) warnings.push('CRITICAL: Description ends with incomplete "Ad".');
+            if ((p.live_demo_url || '').includes('/editor/')) warnings.push('CodePen /editor/ URL needs verification.');
+            if ((p.live_demo_url || '').includes('fbclid=')) warnings.push('Contains fbclid tracking parameter.');
+            return {
+              type: 'project',
+              title: p.title,
+              description: stripHtml(p.description),
+              category: p.category || '',
+              image_url: p.screenshot_url || '',
+              destination_url: p.live_demo_url || '',
+              source_code_url: p.source_code_url || '',
+              featured: Boolean(p.featured),
+              status: 'draft',
+              sort_order: p.id,
+              legacy_backup_id: p.id,
+              legacy_day_number: p.day_number ?? null,
+              migration_warning: warnings.join(' ')
+            };
+          });
+          const { error } = await supabase.from('work_items').upsert(rows, { onConflict: 'legacy_backup_id', ignoreDuplicates: true });
+          if (error) return showToast(error.message, true);
+          showToast(`Imported ${rows.length} backup items as Drafts!`);
+          await loadAll();
+        } catch (err) {
+          showToast('Invalid backup JSON file.', true);
+        }
+        e.target.value = '';
+      });
+
+      // Socials CRUD
+      function renderSocialsList() {
+        const list = document.getElementById('socials-admin-list');
+        list.innerHTML = socialItems.map((s) => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-display font-bold text-slate-900 text-sm">${escapeHtml(s.platform)}
+                <span class="ml-2 text-xs px-2 py-0.5 rounded-full ${s.enabled ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${s.enabled ? 'Enabled' : 'Disabled'}</span>
+              </p>
+              <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(s.handle || s.profile_url)}</p>
+            </div>
+            <button type="button" data-edit-social="${escapeHtml(s.id)}" class="text-xs font-semibold text-blue-600 hover:underline shrink-0">Edit</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-edit-social]').forEach((b) => {
+          b.addEventListener('click', () => openSocialModal(socialItems.find((s) => s.id === b.dataset.editSocial)));
+        });
+      }
+
+      function openSocialModal(s) {
+        document.getElementById('s-id').value = s?.id || '';
+        document.getElementById('s-platform').value = s?.platform || '';
+        document.getElementById('s-handle').value = s?.handle || '';
+        document.getElementById('s-url').value = s?.profile_url || '';
+        document.getElementById('s-icon').value = s?.icon_key || 'link';
+        document.getElementById('s-order').value = s?.sort_order ?? (socialItems.length + 1);
+        document.getElementById('s-enabled').checked = s ? Boolean(s.enabled) : true;
+        document.getElementById('s-delete-btn').classList.toggle('hidden', !s);
+        document.getElementById('social-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('add-social-btn').addEventListener('click', () => openSocialModal(null));
+      document.getElementById('close-social-modal').addEventListener('click', () => document.getElementById('social-modal').classList.add('hidden'));
+
+      document.getElementById('social-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('s-id').value;
+        const payload = {
+          platform: document.getElementById('s-platform').value.trim(),
+          handle: document.getElementById('s-handle').value.trim(),
+          profile_url: document.getElementById('s-url').value.trim(),
+          icon_key: document.getElementById('s-icon').value,
+          sort_order: Number(document.getElementById('s-order').value || 1),
+          enabled: document.getElementById('s-enabled').checked,
+          updated_at: new Date().toISOString()
+        };
+        const res = id
+          ? await supabase.from('social_profiles').update(payload).eq('id', id)
+          : await supabase.from('social_profiles').insert([payload]);
+        if (res.error) return showToast(res.error.message, true);
+        document.getElementById('social-modal').classList.add('hidden');
+        showToast('Social profile saved!');
+        await loadAll();
+      });
+
+      document.getElementById('s-delete-btn').addEventListener('click', async () => {
+        const id = document.getElementById('s-id').value;
+        if (!id || !confirm('Delete this social profile?')) return;
+        const { error } = await supabase.from('social_profiles').delete().eq('id', id);
+        if (error) return showToast(error.message, true);
+        document.getElementById('social-modal').classList.add('hidden');
+        showToast('Deleted');
+        await loadAll();
+      });
+
+      // Site settings
+      function fillSettings(s) {
+        document.getElementById('set-brand').value = s.brand_name || 'Muhammad Omer Tech Wala';
+        document.getElementById('set-hero-heading').value = s.hero_heading || '';
+        document.getElementById('set-hero-subtitle').value = s.hero_subtitle || '';
+        document.getElementById('set-about').value = s.about_text || '';
+        document.getElementById('set-linktree').value = s.linktree_url || '';
+        document.getElementById('set-seo-title').value = s.seo_title || '';
+        document.getElementById('set-seo-desc').value = s.seo_description || '';
+        document.getElementById('linktree-hint').classList.toggle('hidden', Boolean(safeHttpUrl(s.linktree_url)));
+      }
+
+      document.getElementById('settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          id: 1,
+          brand_name: document.getElementById('set-brand').value.trim(),
+          hero_heading: document.getElementById('set-hero-heading').value.trim(),
+          hero_subtitle: document.getElementById('set-hero-subtitle').value.trim(),
+          about_text: document.getElementById('set-about').value.trim(),
+          linktree_url: document.getElementById('set-linktree').value.trim(),
+          seo_title: document.getElementById('set-seo-title').value.trim(),
+          seo_description: document.getElementById('set-seo-desc').value.trim(),
+          updated_at: new Date().toISOString()
+        };
+        const { error } = await supabase.from('site_settings').upsert([payload]);
+        if (error) return showToast(error.message, true);
+        document.getElementById('linktree-hint').classList.toggle('hidden', Boolean(safeHttpUrl(payload.linktree_url)));
+        showToast('Settings saved!');
+      });
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>
