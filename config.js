@@ -1,8 +1,9 @@
 // Shared configuration for Public Portfolio (index.html) and Admin Dashboard (admin.html).
-// Replace these two values with your Supabase Project URL and Anon (public) Key.
+// Set your Supabase URL, Anon (public) Key, and public Cloudflare Turnstile site key.
 // Never put your Supabase service_role key here.
 
 window.PORTFOLIO_CONFIG = {
-  SUPABASE_URL: 'https://fcxwquljfpgvsydsvcgz.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_LARCuzemw1BvIqyqWK3dKg_EwKgFCIK'
+  SUPABASE_URL: 'YOUR_SUPABASE_URL',
+  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
+  TURNSTILE_SITE_KEY: 'YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY'
 };

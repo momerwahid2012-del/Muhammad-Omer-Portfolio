@@ -7,24 +7,40 @@
 create table if not exists public.site_settings (
   id integer primary key default 1 check (id = 1),
   brand_name text not null default 'Muhammad Omer Tech Wala',
-  hero_heading text not null default 'Exploring AI. Building digital projects. Sharing ideas.',
-  hero_subtitle text not null default 'Welcome to my online space — explore the projects and ideas I have brought to life.',
+  hero_heading text not null default 'Exploring AI. Building Ideas. Creating With Technology.',
+  hero_subtitle text not null default 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
   about_text text not null default 'I am Muhammad Omer Tech Wala. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
   linktree_url text not null default '',
-  seo_title text not null default 'Muhammad Omer Tech Wala — Portfolio',
-  seo_description text not null default 'Personal portfolio of Muhammad Omer Tech Wala. Explore genuine projects, tools, and social profiles.',
+  seo_title text not null default 'Muhammad Omer Tech Wala | Official Portfolio',
+  seo_description text not null default 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.',
   updated_at timestamptz not null default now()
 );
 
 ALTER TABLE public.site_settings
   ADD COLUMN IF NOT EXISTS brand_name text NOT NULL DEFAULT 'Muhammad Omer Tech Wala',
-  ADD COLUMN IF NOT EXISTS hero_heading text NOT NULL DEFAULT 'Exploring AI. Building digital projects. Sharing ideas.',
-  ADD COLUMN IF NOT EXISTS hero_subtitle text NOT NULL DEFAULT 'Welcome to my online space — explore the projects and ideas I have brought to life.',
+  ADD COLUMN IF NOT EXISTS hero_heading text NOT NULL DEFAULT 'Exploring AI. Building Ideas. Creating With Technology.',
+  ADD COLUMN IF NOT EXISTS hero_subtitle text NOT NULL DEFAULT 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
   ADD COLUMN IF NOT EXISTS about_text text NOT NULL DEFAULT 'I am Muhammad Omer Tech Wala. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
   ADD COLUMN IF NOT EXISTS linktree_url text NOT NULL DEFAULT '',
-  ADD COLUMN IF NOT EXISTS seo_title text NOT NULL DEFAULT 'Muhammad Omer Tech Wala — Portfolio',
-  ADD COLUMN IF NOT EXISTS seo_description text NOT NULL DEFAULT 'Personal portfolio of Muhammad Omer Tech Wala. Explore genuine projects, tools, and social profiles.',
+  ADD COLUMN IF NOT EXISTS seo_title text NOT NULL DEFAULT 'Muhammad Omer Tech Wala | Official Portfolio',
+  ADD COLUMN IF NOT EXISTS seo_description text NOT NULL DEFAULT 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.',
   ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
+
+ALTER TABLE public.site_settings
+  ALTER COLUMN seo_title SET DEFAULT 'Muhammad Omer Tech Wala | Official Portfolio',
+  ALTER COLUMN seo_description SET DEFAULT 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.';
+
+UPDATE public.site_settings
+SET seo_title = 'Muhammad Omer Tech Wala | Official Portfolio'
+WHERE id = 1 AND seo_title = 'Muhammad Omer Tech Wala — Portfolio';
+
+UPDATE public.site_settings
+SET seo_description = 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.'
+WHERE id = 1 AND seo_description = 'Personal portfolio of Muhammad Omer Tech Wala. Explore genuine projects, tools, and social profiles.';
+
+ALTER TABLE public.site_settings
+  ALTER COLUMN hero_heading SET DEFAULT 'Exploring AI. Building Ideas. Creating With Technology.',
+  ALTER COLUMN hero_subtitle SET DEFAULT 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.';
 
 -- 2. SOCIAL PROFILES
 create table if not exists public.social_profiles (
@@ -74,6 +90,68 @@ create table if not exists public.certificates (
   updated_at timestamptz not null default now()
 );
 
+-- 2d. SKILLS & TOOLS
+create table if not exists public.skills (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  category text not null check (category in (
+    'AI & AI Tools',
+    'Frontend Development',
+    'Development Tools',
+    'Automation & Platforms',
+    'Currently Learning'
+  )),
+  status text not null check (status in ('Exploring', 'Learning', 'Used in Projects')),
+  description text not null default '',
+  icon_key text not null default 'code',
+  enabled boolean not null default true,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- 2e. CONTACT FORM RATE LIMITS (stores HMAC IP digests only)
+create table if not exists public.contact_rate_limits (
+  requester_hash text not null check (requester_hash ~ '^[a-f0-9]{64}$'),
+  window_start timestamptz not null,
+  request_count smallint not null check (request_count between 1 and 5),
+  primary key (requester_hash, window_start)
+);
+
+alter table public.contact_rate_limits enable row level security;
+revoke all on table public.contact_rate_limits from public, anon, authenticated;
+grant all on table public.contact_rate_limits to service_role;
+
+create or replace function public.consume_contact_rate_limit(p_requester_hash text)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public, pg_temp
+as $$
+declare
+  request_allowed boolean;
+begin
+  if p_requester_hash is null or p_requester_hash !~ '^[a-f0-9]{64}$' then
+    return false;
+  end if;
+
+  delete from public.contact_rate_limits
+  where window_start < date_trunc('hour', now()) - interval '24 hours';
+
+  insert into public.contact_rate_limits (requester_hash, window_start, request_count)
+  values (p_requester_hash, date_trunc('hour', now()), 1)
+  on conflict (requester_hash, window_start)
+  do update set request_count = public.contact_rate_limits.request_count + 1
+  where public.contact_rate_limits.request_count < 5
+  returning true into request_allowed;
+
+  return coalesce(request_allowed, false);
+end;
+$$;
+
+revoke all on function public.consume_contact_rate_limit(text) from public, anon, authenticated;
+grant execute on function public.consume_contact_rate_limit(text) to service_role;
+
 -- 3. WORK ITEMS (Projects, Products, Links)
 create table if not exists public.work_items (
   id uuid primary key default gen_random_uuid(),
@@ -100,6 +178,7 @@ alter table public.social_profiles enable row level security;
 alter table public.work_items enable row level security;
 alter table public.education_items enable row level security;
 alter table public.certificates enable row level security;
+alter table public.skills enable row level security;
 
 -- Public read-only policies
 drop policy if exists "Public read site_settings" on public.site_settings;
@@ -132,41 +211,98 @@ create policy "Public read enabled certificates"
   to anon
   using (enabled = true);
 
--- Authenticated admin full-access policies
+drop policy if exists "Public read enabled skills" on public.skills;
+create policy "Public read enabled skills"
+  on public.skills for select
+  to anon
+  using (enabled = true);
+
+-- Admin writes require a trusted app_metadata claim and AAL2.
+-- Set app_metadata.portfolio_admin = true using a trusted Supabase admin process.
+-- Provision the claim and verify MFA before applying this policy update to production.
 drop policy if exists "Admin full access site_settings" on public.site_settings;
-create policy "Admin full access site_settings"
+drop policy if exists "Admin AAL2 access site_settings" on public.site_settings;
+create policy "Admin AAL2 access site_settings"
   on public.site_settings for all
   to authenticated
-  using (true)
-  with check (true);
+  using (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  )
+  with check (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 drop policy if exists "Admin full access social_profiles" on public.social_profiles;
-create policy "Admin full access social_profiles"
+drop policy if exists "Admin AAL2 access social_profiles" on public.social_profiles;
+create policy "Admin AAL2 access social_profiles"
   on public.social_profiles for all
   to authenticated
-  using (true)
-  with check (true);
+  using (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  )
+  with check (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 drop policy if exists "Admin full access work_items" on public.work_items;
-create policy "Admin full access work_items"
+drop policy if exists "Admin AAL2 access work_items" on public.work_items;
+create policy "Admin AAL2 access work_items"
   on public.work_items for all
   to authenticated
-  using (true)
-  with check (true);
+  using (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  )
+  with check (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 drop policy if exists "Admin full access education_items" on public.education_items;
-create policy "Admin full access education_items"
+drop policy if exists "Admin AAL2 access education_items" on public.education_items;
+create policy "Admin AAL2 access education_items"
   on public.education_items for all
   to authenticated
-  using (true)
-  with check (true);
+  using (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  )
+  with check (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 drop policy if exists "Admin full access certificates" on public.certificates;
-create policy "Admin full access certificates"
+drop policy if exists "Admin AAL2 access certificates" on public.certificates;
+create policy "Admin AAL2 access certificates"
   on public.certificates for all
   to authenticated
-  using (true)
-  with check (true);
+  using (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  )
+  with check (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
+
+drop policy if exists "Admin full access skills" on public.skills;
+drop policy if exists "Admin AAL2 access skills" on public.skills;
+create policy "Admin AAL2 access skills"
+  on public.skills for all
+  to authenticated
+  using (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  )
+  with check (
+    auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 -- 5. OPTIONAL STORAGE BUCKET FOR SCREENSHOT UPLOADS
 insert into storage.buckets (id, name, public)
@@ -183,13 +319,21 @@ drop policy if exists "Admin upload portfolio images" on storage.objects;
 create policy "Admin upload portfolio images"
   on storage.objects for insert
   to authenticated
-  with check (bucket_id = 'portfolio-images');
+  with check (
+    bucket_id = 'portfolio-images'
+    and auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 drop policy if exists "Admin delete portfolio images" on storage.objects;
 create policy "Admin delete portfolio images"
   on storage.objects for delete
   to authenticated
-  using (bucket_id = 'portfolio-images');
+  using (
+    bucket_id = 'portfolio-images'
+    and auth.jwt() -> 'app_metadata' ->> 'portfolio_admin' = 'true'
+    and auth.jwt() ->> 'aal' = 'aal2'
+  );
 
 -- 6. SEED INITIAL SITE SETTINGS
 insert into public.site_settings (id, brand_name)
@@ -200,6 +344,20 @@ on conflict (id) do nothing;
 insert into public.education_items (institution, program, start_date, end_date, is_current, description, enabled, sort_order)
 select 'Rehan School', '', '', '', false, '', true, 1
 where not exists (select 1 from public.education_items);
+
+-- 6c. SEED EVIDENCED SKILLS (safe to rerun; preserves existing rows)
+insert into public.skills (name, category, status, description, icon_key, enabled, sort_order)
+values
+  ('ChatGPT', 'AI & AI Tools', 'Exploring', 'Exploring AI-assisted ideas and ways to use them in projects.', 'sparkles', true, 1),
+  ('Claude', 'AI & AI Tools', 'Exploring', 'Experimenting with AI-assisted prototypes and project ideas.', 'sparkles', true, 2),
+  ('HTML', 'Frontend Development', 'Used in Projects', 'Building the structure of interactive web pages.', 'code', true, 3),
+  ('CSS', 'Frontend Development', 'Used in Projects', 'Styling web interfaces, layouts, and responsive pages.', 'layers', true, 4),
+  ('JavaScript', 'Frontend Development', 'Used in Projects', 'Adding interactive behavior to web projects and games.', 'terminal', true, 5),
+  ('Antigravity', 'Development Tools', 'Exploring', 'Exploring an AI-assisted environment for building projects.', 'sparkles', true, 6),
+  ('Supabase', 'Automation & Platforms', 'Used in Projects', 'Connecting portfolio content to a hosted database and authentication.', 'database', true, 7),
+  ('Render', 'Automation & Platforms', 'Used in Projects', 'Publishing the portfolio as a static website.', 'cloud', true, 8),
+  ('GitHub', 'Development Tools', 'Used in Projects', 'Hosting project source code and published project pages.', 'code', true, 9)
+on conflict (name) do nothing;
 
 -- 7. SEED INITIAL 4 SOCIAL PROFILES (only if table is empty)
 insert into public.social_profiles (platform, handle, profile_url, icon_key, enabled, sort_order)
@@ -221,7 +379,7 @@ insert into public.work_items (
 (
   'project',
   'Muhammad Omer Tech Wala Quiz Challenge',
-  'Test your technical expertise and benchmark your skills with the Muhammad Omer Tech Wala Quiz Challenge! Designed for tech enthusiasts of all backgrounds, this interactive quiz platform allows you to evaluate your knowledge across Easy, Medium, and Hard difficulty tiers with instant performance feedback and personalized Certificate of Achievement generation.',
+  'A timed tech quiz with Easy, Medium, and Hard levels. It collects student details and shows a score, percentage, and grade.',
   'Webapp',
   'https://i.ibb.co/HLVx1p8v/image.png',
   'https://momerwahid2012-del.github.io/Quiz-App',
@@ -255,7 +413,7 @@ insert into public.work_items (
 (
   'project',
   'Simple Alarm Clock',
-  'A Simple Alarm Clock with multiple alarms, repeat days, custom labels, sound selection with volume control, snooze and stop options, alarm enable/disable toggles, 12-hour and 24-hour formats, and a countdown showing the next upcoming alarm. Alarms are saved automatically.',
+  'Manage multiple alarms with repeat days, sound options, snooze, and 12- or 24-hour time.',
   'Tools',
   'https://i.ibb.co/234dvFkj/image.png',
   'https://claude.ai/public/artifacts/608d5b9d-cc64-47a5-ae74-2466186d6f21?fbclid=IwY2xjawU591lleHRuA2FlbQIxMABwZG9mBWJyaWQRMTZFVGxON0oxZVRtSk8weU1zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEep2-cFv1LMnwslyaM5-Y7FqMgUmIzFZnDABAh-Wq7zKerlMYab8b37cT5bfw_aem_jejnBQP_epCm6EpIiMiBCA',
@@ -289,7 +447,7 @@ insert into public.work_items (
 (
   'project',
   'Basic Calculator',
-  'A simple and interactive calculator app created using Claude.ai that performs addition, subtraction, multiplication, and division through an easy-to-use interface.',
+  'A calculator for addition, subtraction, multiplication, and division. Building it helped me practise handling button input and displaying results.',
   'Tools',
   'https://i.ibb.co/GbqCCtz/image.png',
   'https://codepen.io/editor/Muhammad-Omer-Tech-Wala/pen/01a13131-eba0-7c68-9044-9ba4f1a70994',
@@ -306,7 +464,7 @@ insert into public.work_items (
 (
   'project',
   'Tic-Tac-Toe Game',
-  'A classic two-player Tic-Tac-Toe game created using Claude.ai where players take turns placing X and O marks on a 3x3 grid to get three in a row.',
+  'A two-player Tic-Tac-Toe game on a 3-by-3 grid. I practised tracking turns and checking the board for a winning line.',
   'Game',
   'https://i.ibb.co/fGdCkGNX/image.png',
   'https://codepen.io/editor/Muhammad-Omer-Tech-Wala/pen/01a13133-4837-7cdf-8fa4-404226816797',
@@ -323,7 +481,7 @@ insert into public.work_items (
 (
   'project',
   'To-Do List App',
-  'A simple and interactive To-Do List app created using AI to help users add new tasks, view their task list, mark tasks as completed, and stay organized.',
+  'A task list for adding tasks and marking them complete. Building it helped me practise responding to user input and updating the page.',
   'Tools',
   'https://i.ibb.co/yBZFqSfY/image.png',
   'https://codepen.io/editor/Muhammad-Omer-Tech-Wala/pen/01a13562-7a53-7d88-84db-d438774afd29',
@@ -340,7 +498,7 @@ insert into public.work_items (
 (
   'project',
   'Number Guessing Game',
-  'A simple and interactive To-Do List app created using AI to help users organize their daily tasks and manage their activities. Users can add new tasks, view their task list, mark tasks as completed, and keep track of the work they need to do.',
+  'A number-guessing game where players try to find the hidden number.',
   'Tools',
   'https://i.ibb.co/cXSHfkx2/image.png',
   'https://codepen.io/editor/Muhammad-Omer-Tech-Wala/pen/01a13567-e96e-74ad-affd-7c67b0cbe2b9',
@@ -350,7 +508,7 @@ insert into public.work_items (
   8,
   8,
   54,
-  'CRITICAL: Backup description describes a To-Do List app instead of Number Guessing Game. Fix description and verify CodePen /editor/ URL before publishing.',
+  'Demo URL uses CodePen /editor/ path; test and replace with public view URL if needed.',
   '2026-10-13 13:24:18+00',
   '2026-10-13 13:24:18+00'
 ),
@@ -374,7 +532,7 @@ insert into public.work_items (
 (
   'project',
   'Calculator with GUI',
-  'A user-friendly calculator with a graphical interface designed to make mathematical calculations simple and convenient. It supports both basic arithmetic and advanced mathematical operations. Ad',
+  'A graphical calculator interface for carrying out calculations.',
   'Tools',
   'https://i.ibb.co/5Ds2PHG/Screenshot-2026-11-17-132955.png',
   'https://codepen.io/editor/Muhammad-Omer-Tech-Wala/pen/01a1e4b5-1d79-74fb-ae18-c098349d6556',
@@ -384,7 +542,7 @@ insert into public.work_items (
   10,
   10,
   110,
-  'CRITICAL: Description ends with incomplete fragment "Ad". Fix description and verify CodePen /editor/ URL before publishing.',
+  'Demo URL uses CodePen /editor/ path; test and replace with public view URL if needed.',
   '2026-11-17 09:58:41+00',
   '2026-11-17 09:58:41+00'
 ),
@@ -457,3 +615,39 @@ insert into public.work_items (
   '2026-11-22 19:01:07+00'
 )
 on conflict (legacy_backup_id) do nothing;
+
+-- 9. CORRECT LEGACY COPY WITHOUT REMOVING ANY WORK ITEMS
+update public.work_items
+set description = case legacy_backup_id
+  when 1 then 'A timed tech quiz with Easy, Medium, and Hard levels. It collects student details and shows a score, percentage, and grade.'
+  when 3 then 'Manage multiple alarms with repeat days, sound options, snooze, and 12- or 24-hour time.'
+  when 5 then 'A calculator for addition, subtraction, multiplication, and division. Building it helped me practise handling button input and displaying results.'
+  when 6 then 'A two-player Tic-Tac-Toe game on a 3-by-3 grid. I practised tracking turns and checking the board for a winning line.'
+  when 7 then 'A task list for adding tasks and marking them complete. Building it helped me practise responding to user input and updating the page.'
+  when 8 then 'A number-guessing game where players try to find the hidden number.'
+  when 9 then 'Play Rock, Paper, Scissors against the computer in different modes and challenges.'
+  when 10 then 'A graphical calculator interface for carrying out calculations.'
+  when 11 then 'Store, find, and manage contact details in one place.'
+  when 14 then 'Check primes, explore factors and number ranges, or view the interactive prime spiral.'
+  else description
+end,
+updated_at = now()
+where legacy_backup_id in (1, 3, 5, 6, 7, 8, 9, 10, 11, 14);
+
+update public.work_items
+set description = 'Scan a website for SSL, uptime, broken links, speed, and DNS, then review its score and plain-English results.',
+    updated_at = now()
+where title = 'SitePulse';
+
+-- Update only the previous defaults; preserve any copy customized in Admin.
+update public.site_settings
+set hero_heading = 'Exploring AI. Building Ideas. Creating With Technology.',
+    updated_at = now()
+where id = 1
+  and hero_heading = 'Exploring AI. Building digital projects. Sharing ideas.';
+
+update public.site_settings
+set hero_subtitle = 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
+    updated_at = now()
+where id = 1
+  and hero_subtitle = 'Welcome to my online space — explore the projects and ideas I have brought to life.';

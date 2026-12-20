@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Admin pages publish a noindex directive in their HTML so crawlers can see it.
+Sitemap: https://muhammad-omer-portfolio.onrender.com/sitemap.xml

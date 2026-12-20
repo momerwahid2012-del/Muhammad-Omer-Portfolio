@@ -3,11 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Omer Tech Wala — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Muhammad Omer Tech Wala. Explore genuine projects, tools, and social profiles." />
-  <meta property="og:title" content="Muhammad Omer Tech Wala — Portfolio" />
-  <meta property="og:description" content="Exploring AI. Building digital projects. Sharing ideas." />
+  <title>Muhammad Omer Tech Wala | Official Portfolio</title>
+  <meta name="description" content="Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://muhammad-omer-portfolio.onrender.com/" />
+  <meta property="og:title" content="Muhammad Omer Tech Wala | Official Portfolio" />
+  <meta property="og:description" content="Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muhammad-omer-portfolio.onrender.com/" />
+  <meta property="og:site_name" content="Muhammad Omer Tech Wala" />
+  <meta property="og:image" content="https://muhammad-omer-portfolio.onrender.com/assets/social-preview.png" />
+  <meta property="og:image:secure_url" content="https://muhammad-omer-portfolio.onrender.com/assets/social-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Dark navy graphic with blue accents, the Muhammad Omer Tech Wala name, an AI and technology tagline, and SitePulse and Quiz Challenge project names." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muhammad Omer Tech Wala | Official Portfolio" />
+  <meta name="twitter:description" content="Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey." />
+  <meta name="twitter:image" content="https://muhammad-omer-portfolio.onrender.com/assets/social-preview.png" />
+  <meta name="twitter:image:alt" content="Dark navy graphic with blue accents, the Muhammad Omer Tech Wala name, an AI and technology tagline, and SitePulse and Quiz Challenge project names." />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://muhammad-omer-portfolio.onrender.com/#website",
+          "url": "https://muhammad-omer-portfolio.onrender.com/",
+          "name": "Muhammad Omer Tech Wala",
+          "description": "Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.",
+          "publisher": { "@id": "https://muhammad-omer-portfolio.onrender.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://muhammad-omer-portfolio.onrender.com/#person",
+          "name": "Muhammad Omer Tech Wala",
+          "alternateName": "Muhammad Omer",
+          "url": "https://muhammad-omer-portfolio.onrender.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/muhammad-omer-tech-wala/",
+            "https://www.youtube.com/@MuhammadOmerTechWala",
+            "https://github.com/momerwahid2012-del",
+            "https://www.facebook.com/profile.php?id=61583906326508",
+            "https://www.instagram.com/muhammad_omer_2012/"
+          ]
+        }
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -26,20 +72,103 @@
       }
     };
   </script>
+  <script>
+    (function () {
+      let theme;
+      try {
+        theme = localStorage.getItem('portfolio-theme');
+      } catch (error) {
+        console.warn('Could not read saved theme preference:', error);
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-strong: #1e293b;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #07111f;
+      --surface: #0d1a2c;
+      --surface-muted: #12233a;
+      --text: #e8eef8;
+      --text-strong: #d7e2f2;
+      --text-muted: #b0bfd3;
+      --text-subtle: #91a3bc;
+      --border: #243650;
+    }
     body {
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: var(--page-bg);
+      color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .hero-grid {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-color: #07111f;
       background-image:
-        radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.10), transparent 42%),
-        radial-gradient(circle at 82% 15%, rgba(79, 70, 229, 0.09), transparent 38%),
-        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(ellipse at 78% 12%, rgba(37, 99, 235, 0.3), transparent 38%),
+        radial-gradient(ellipse at 5% 95%, rgba(29, 78, 216, 0.18), transparent 42%),
+        linear-gradient(130deg, #07111f 5%, #0c1d38 58%, #10264b);
+    }
+    .hero-grid::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.3) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom right, black, transparent 75%);
+    }
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-heading-accent {
+      background: linear-gradient(90deg, #93c5fd, #60a5fa 55%, #a5b4fc);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-info-card {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 1.5rem;
+      background: linear-gradient(145deg, rgba(18, 38, 70, 0.92), rgba(8, 20, 40, 0.96));
+      box-shadow: 0 28px 80px -32px rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(18px);
+      animation: hero-card-enter 0.7s ease-out both;
+    }
+    .hero-stat {
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 1rem;
+      background: rgba(15, 31, 56, 0.72);
+    }
+    .hero-live-dot {
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.12);
+    }
+    @keyframes hero-card-enter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .card-hover {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
@@ -49,9 +178,62 @@
       box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
       border-color: #cbd5e1;
     }
+    :root[data-theme="dark"] body,
+    :root[data-theme="dark"] .bg-slate-50 {
+      background-color: var(--page-bg);
+    }
+    :root[data-theme="dark"] header,
+    :root[data-theme="dark"] footer,
+    :root[data-theme="dark"] .bg-white {
+      background-color: var(--surface);
+      border-color: var(--border);
+    }
+    :root[data-theme="dark"] .bg-slate-100 {
+      background-color: var(--surface-muted);
+    }
+    :root[data-theme="dark"] .bg-slate-900 {
+      background-color: #2563eb;
+    }
+    :root[data-theme="dark"] .text-slate-900,
+    :root[data-theme="dark"] .text-slate-800,
+    :root[data-theme="dark"] .text-slate-700 {
+      color: var(--text);
+    }
+    :root[data-theme="dark"] .text-slate-600 {
+      color: var(--text-muted);
+    }
+    :root[data-theme="dark"] .text-slate-500,
+    :root[data-theme="dark"] .text-slate-400 {
+      color: var(--text-subtle);
+    }
+    :root[data-theme="dark"] .border-slate-100,
+    :root[data-theme="dark"] .border-slate-200,
+    :root[data-theme="dark"] .border-slate-200\/80,
+    :root[data-theme="dark"] .border-slate-300 {
+      border-color: var(--border);
+    }
+    :root[data-theme="dark"] .hover\:bg-slate-50:hover,
+    :root[data-theme="dark"] .hover\:bg-slate-100:hover {
+      background-color: var(--surface-muted);
+    }
+    :root[data-theme="dark"] .hover\:text-slate-900:hover,
+    :root[data-theme="dark"] .hover\:text-slate-700:hover {
+      color: #ffffff;
+    }
+    :root[data-theme="dark"] input,
+    :root[data-theme="dark"] select,
+    :root[data-theme="dark"] textarea {
+      color: var(--text);
+      background-color: var(--surface-muted);
+      border-color: var(--border);
+    }
+    :root[data-theme="dark"] input::placeholder,
+    :root[data-theme="dark"] textarea::placeholder {
+      color: var(--text-subtle);
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
-      .card-hover, .card-hover:hover { transition: none; transform: none; }
+      .card-hover, .card-hover:hover, .hero-info-card { transition: none; transform: none; animation: none; }
     }
   </style>
 </head>
@@ -64,114 +246,172 @@
   <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#home" class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-md px-1">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold shadow-sm">MO</span>
+        <img src="/assets/favicon.png" alt="" aria-hidden="true" width="32" height="32" class="w-8 h-8 rounded-lg shadow-sm" />
         <span id="nav-brand">Muhammad Omer Tech Wala</span>
       </a>
 
       <!-- Desktop Nav -->
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#home" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Home</a>
         <a href="#about" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">About</a>
-        <a href="#work" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Work</a>
+        <a href="#skills" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Skills</a>
+        <a href="#work" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Projects</a>
         <a href="#education" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Education</a>
         <a href="#certificates" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Certificates</a>
         <a href="#socials" class="hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1 py-0.5">Socials</a>
-        <a id="nav-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-blue-600 transition-colors text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-          <span>Contact</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+        <a id="nav-contact-btn" href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-blue-600 transition-colors text-sm font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <span>Contact Me</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
         </a>
       </nav>
 
+      <button id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme" class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-slate-700 bg-white hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+        <svg id="theme-icon-sun" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg id="theme-icon-moon" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.2 15.1A8.5 8.5 0 018.9 3.8 8.5 8.5 0 1020.2 15.1z"/></svg>
+      </button>
+
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
         <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
       <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Home</a>
       <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">About</a>
-      <a href="#work" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Work</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Skills</a>
+      <a href="#work" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Projects</a>
       <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Education</a>
       <a href="#certificates" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Certificates</a>
       <a href="#socials" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Socials</a>
-      <a id="mobile-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white text-center hover:bg-blue-600">
-        Contact via Linktree
+      <a id="mobile-contact-btn" href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white text-center hover:bg-blue-600">
+        Contact Me
       </a>
     </div>
   </header>
 
   <main id="main-content" class="flex-1">
     <!-- Hero Section -->
-    <section id="home" class="hero-grid border-b border-slate-200/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-28">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-blue-700 shadow-sm mb-6">
-            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-            <span id="hero-brand">Muhammad Omer Tech Wala</span>
+    <section id="home" class="hero-grid">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+        <div class="hero-layout grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-center gap-10 lg:gap-16">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-blue-200/20 bg-blue-300/10 text-xs font-semibold tracking-wide text-blue-100 mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="hero-brand">Muhammad Omer Tech Wala</span>
+            </div>
+            <h1 id="hero-heading" class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold tracking-tight text-white leading-[1.1]">
+              Exploring AI. <span class="hero-heading-accent">Building Ideas.</span> Creating With Technology.
+            </h1>
+            <p id="hero-subtitle" class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              I'm a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.
+            </p>
+            <p class="mt-5 flex items-start gap-2.5 text-sm sm:text-base font-medium text-blue-100 leading-relaxed">
+              <svg class="w-5 h-5 shrink-0 text-emerald-300 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l4 4L19 6"/></svg>
+              <span>Builder of <strong class="text-white">SitePulse</strong> and <strong class="text-white">Quiz Challenge</strong>, including certificate generation.</span>
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#work" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-950/30 hover:bg-blue-400 transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+                <span>View Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a id="hero-contact-btn" href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/20 bg-white/5 text-white font-semibold text-sm sm:text-base hover:bg-white/10 hover:border-white/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+                <span id="hero-secondary-label">Contact Me</span>
+              </a>
+            </div>
           </div>
-          <h1 id="hero-heading" class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-            Exploring AI. Building digital projects. Sharing ideas.
-          </h1>
-          <p id="hero-subtitle" class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            Welcome to my online space — explore the projects and ideas I have brought to life.
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
-            <a href="#work" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm sm:text-base shadow-sm hover:bg-blue-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
-              <span>View My Work</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </a>
-            <a id="hero-contact-btn" href="#socials" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold text-sm sm:text-base hover:bg-slate-50 hover:border-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
-              <span id="hero-secondary-label">Follow My Socials</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Featured Work (Shown only when published + featured items exist) -->
-    <section id="featured-section" class="hidden border-b border-slate-200/80 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <div class="flex items-center justify-between gap-4 mb-8">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Spotlight</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Featured Work</h2>
-          </div>
+          <aside class="hero-info-card p-5 sm:p-7 text-white" aria-label="Portfolio information">
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] font-semibold text-blue-200/80">At a glance</p>
+                <h2 class="mt-1 font-display text-xl sm:text-2xl font-bold text-white">My portfolio</h2>
+              </div>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-300/20 text-xs font-semibold text-emerald-200">
+                <span class="hero-live-dot w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Live counts
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+              <div class="hero-stat p-4 sm:p-5">
+                <svg class="w-5 h-5 text-blue-300 mb-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 16.5A2.5 2.5 0 016.5 14H20"/></svg>
+                <p id="published-project-count" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white" aria-live="polite">—</p>
+                <p class="mt-1.5 text-xs sm:text-sm text-blue-100/70">Published projects</p>
+              </div>
+              <div class="hero-stat p-4 sm:p-5">
+                <svg class="w-5 h-5 text-indigo-300 mb-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 4.45L19 8.15l-3.5 3.4.83 4.8L12 14.1l-4.33 2.25.83-4.8L5 8.15l4.8-.7L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 18.5V21l5-2.5 5 2.5v-2.5"/></svg>
+                <p id="certificate-count" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white" aria-live="polite">—</p>
+                <p class="mt-1.5 text-xs sm:text-sm text-blue-100/70">Certificates listed</p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-indigo-500 font-display text-sm font-extrabold text-white shadow-lg shadow-blue-950/30">RS</span>
+              <div class="min-w-0">
+                <p class="text-xs font-medium uppercase tracking-wider text-blue-100/60">Education</p>
+                <p class="mt-1 font-semibold text-white">Student at Rehan School</p>
+              </div>
+              <svg class="ml-auto h-5 w-5 shrink-0 text-blue-200/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/></svg>
+            </div>
+          </aside>
         </div>
-        <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
     <!-- About Section -->
     <section id="about" class="border-b border-slate-200/80 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 grid grid-cols-1 md:grid-cols-[minmax(0,1.35fr)_minmax(220px,0.65fr)] gap-8 lg:gap-12 items-center">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Introduction</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">About</h2>
           <p id="about-text" class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            I am Muhammad Omer Tech Wala. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.
+            I’m curious about how technology can make learning clearer and more accessible. I’m currently learning through small, hands-on projects, and next I’d like to explore practical AI applications. I hope to create useful technology videos for YouTube that share what I learn in a clear, approachable way.
           </p>
+          <aside aria-labelledby="whats-new-heading" class="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600">Release notes</p>
+            <h3 id="whats-new-heading" class="mt-1 font-display text-lg font-bold text-slate-900">What’s New in v2.0.0</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+              <li>Featured projects now highlight SitePulse, Quiz Challenge, and Prime Number Checker.</li>
+              <li>Skills &amp; Tools are grouped by category with clear learning-status labels.</li>
+              <li>Responsive light and dark themes make the portfolio easier to browse across devices.</li>
+            </ul>
+          </aside>
         </div>
+        <figure class="mx-auto w-full max-w-xs md:ml-auto md:mr-0">
+          <img
+            src="/assets/profile-picture.jpg"
+            alt="Portrait of Muhammad Omer Tech Wala."
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            class="aspect-square w-full rounded-3xl border border-slate-200 object-cover shadow-xl shadow-blue-950/10"
+          />
+          <figcaption class="mt-3 text-center text-sm font-medium text-slate-500">Muhammad Omer Tech Wala</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Work Section -->
+    <!-- Skills & Tools -->
+    <section id="skills" class="border-b border-slate-200/80 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Skills &amp; Tools</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">What I work with</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">A snapshot of the tools I use, explore, and learn through projects.</p>
+        </div>
+        <div id="skills-grid" class="space-y-10" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
     <section id="work" class="border-b border-slate-200/80 bg-slate-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Showcase</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">My Work</h2>
-            <p class="text-sm sm:text-base text-slate-600 mt-1">Projects, products, and useful links published here.</p>
-          </div>
-          <div id="work-filters" class="hidden flex flex-wrap gap-2" role="group" aria-label="Filter work by type">
-            <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white">All</button>
-            <button type="button" data-filter="project" class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Projects</button>
-            <button type="button" data-filter="product" class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Products</button>
-            <button type="button" data-filter="link" class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Links</button>
-          </div>
+        <div class="mb-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Projects</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Featured Work</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">A few projects I have spent time building and improving.</p>
         </div>
 
         <div id="work-loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -180,7 +420,7 @@
           <div class="h-72 rounded-2xl bg-white border border-slate-200 animate-pulse p-5 hidden lg:block"></div>
         </div>
 
-        <div id="work-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="featured-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
 
         <div id="work-empty" class="hidden rounded-2xl bg-white border border-slate-200 p-8 sm:p-12 text-center max-w-xl mx-auto">
           <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-4">
@@ -189,6 +429,28 @@
           <h3 class="font-display text-lg font-bold text-slate-900">Work showcase coming soon</h3>
           <p class="mt-2 text-sm text-slate-600">Published projects, products, and links will appear here once approved by the owner.</p>
         </div>
+
+        <details id="more-experiments" hidden class="group mt-8 rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6">
+            <span class="font-display text-lg font-bold text-slate-900">More Experiments</span>
+            <span class="flex items-center gap-3 text-sm text-slate-500">
+              <span><span id="experiment-count">0</span> <span id="experiment-count-label">projects</span></span>
+              <svg class="h-4 w-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="border-t border-slate-100 px-5 py-5 sm:px-6">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-sm text-slate-500">A collection of smaller builds and coding experiments.</p>
+              <div id="work-filters" class="hidden flex flex-wrap gap-2" role="group" aria-label="Filter experiments by type">
+                <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white">All</button>
+                <button type="button" data-filter="project" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Projects</button>
+                <button type="button" data-filter="product" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Products</button>
+                <button type="button" data-filter="link" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Links</button>
+              </div>
+            </div>
+            <div id="work-grid" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -203,67 +465,154 @@
       </div>
     </section>
 
-    <!-- Certificates, Degrees & Achievements Section -->
+    <!-- Certificates Section -->
     <section id="certificates" class="border-b border-slate-200/80 bg-slate-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Credentials</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Certificates &amp; Achievements</h2>
-            <p class="text-sm sm:text-base text-slate-600 mt-1">Verified certificates, degrees, and milestones.</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Certificates</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1">Certificates and credentials shared from my learning journey.</p>
           </div>
           <div id="cert-filters" class="hidden flex flex-wrap gap-2" role="group" aria-label="Filter certificates by category">
-            <button type="button" data-cert-filter="all" class="cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white">All</button>
-            <button type="button" data-cert-filter="Certificate" class="cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Certificates</button>
-            <button type="button" data-cert-filter="Degree" class="cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Degrees</button>
-            <button type="button" data-cert-filter="Achievement" class="cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Achievements</button>
           </div>
         </div>
         <div id="cert-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         <div id="cert-empty" class="hidden rounded-2xl bg-white border border-slate-200 p-8 sm:p-10 text-center max-w-xl mx-auto">
-          <h3 class="font-display text-lg font-bold text-slate-900">Certificates coming soon</h3>
-          <p class="mt-2 text-sm text-slate-600">Certificates, degrees, and achievements added in the admin dashboard will appear here.</p>
+          <h3 class="font-display text-lg font-bold text-slate-900">No certificates published yet</h3>
+          <p class="mt-2 text-sm text-slate-600">Published certificate records will appear here.</p>
         </div>
       </div>
     </section>
 
-    <!-- Socials Section -->
+    <!-- Social Profiles -->
     <section id="socials" class="bg-slate-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div class="mb-8">
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Connect</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Socials</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1">Find me on these platforms.</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Find me online</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">Follow my work and learning across these profiles.</p>
         </div>
-        <div id="socials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="socials-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="border-t border-slate-200/80 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-12 items-start">
+          <div class="max-w-lg">
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Get in touch</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Contact Me</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">Have a question, project idea, or want to talk about technology? Send me a message and I’ll get back to you.</p>
+            <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+              <p class="font-display font-bold text-slate-900">Prefer social media?</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600">You can also find me through my public profiles or Linktree.</p>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a href="#socials" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">View social profiles</a>
+                <a id="contact-linktree-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 transition-colors">Open Linktree</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-5" novalidate>
+            <div>
+              <label for="contact-name" class="mb-1.5 block text-sm font-semibold text-slate-800">Name</label>
+              <input id="contact-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="contact-email" class="mb-1.5 block text-sm font-semibold text-slate-800">Email</label>
+              <input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="contact-message" class="mb-1.5 block text-sm font-semibold text-slate-800">Message</label>
+              <textarea id="contact-message" name="message" rows="5" required minlength="10" maxlength="3000" class="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20" placeholder="What would you like to talk about?"></textarea>
+            </div>
+            <div aria-hidden="true" class="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+              <label for="contact-website">Leave this field empty</label>
+              <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div id="contact-turnstile" class="min-h-[65px]" aria-label="Spam protection"></div>
+            <button id="contact-submit" type="submit" disabled class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55">
+              Send message
+            </button>
+            <p id="contact-success" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status" aria-live="polite"></p>
+            <p id="contact-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800" role="alert" aria-live="assertive"></p>
+            <p class="text-xs leading-relaxed text-slate-500">Your contact details are sent privately to the site owner and are not displayed on this page.</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <p id="footer-brand" class="font-display font-bold text-slate-900">Muhammad Omer Tech Wala</p>
-        <p class="text-xs text-slate-500 mt-1">&copy; <span id="footer-year"></span> Muhammad Omer Tech Wala. All rights reserved.</p>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <a href="#home" id="footer-brand" class="font-display font-bold text-slate-900">Muhammad Omer Tech Wala</a>
+          <p class="text-sm text-slate-500 mt-1">Learning, building, and sharing along the way.</p>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-600">
+          <a href="#work" class="hover:text-blue-600 transition-colors">Projects</a>
+          <a href="#socials" class="hover:text-blue-600 transition-colors">Social profiles</a>
+          <a href="#contact" class="hover:text-blue-600 transition-colors">Contact Me</a>
+          <a href="#home" class="hover:text-blue-600 transition-colors">Back to top</a>
+        </nav>
       </div>
-      <a id="footer-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors">
-        <span>Contact via Linktree</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
-      </a>
+      <div class="mt-6 border-t border-slate-200 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-xs text-slate-500">&copy; <span id="footer-year"></span> <span id="footer-copyright-brand">Muhammad Omer Tech Wala</span>. All rights reserved. <span class="ml-1 font-semibold">v2.0.0</span></p>
+        <a id="footer-contact-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
+          <span>Open Linktree</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
       const DEFAULT_SOCIALS = [
-        { platform: 'Facebook', handle: 'Facebook profile', profile_url: 'https://www.facebook.com/profile.php?id=61583906326508', icon_key: 'facebook' },
-        { platform: 'YouTube', handle: '@MuhammadOmerTechWala', profile_url: 'https://www.youtube.com/@MuhammadOmerTechWala', icon_key: 'youtube' },
         { platform: 'LinkedIn', handle: 'muhammad-omer-tech-wala', profile_url: 'https://www.linkedin.com/in/muhammad-omer-tech-wala/', icon_key: 'linkedin' },
+        { platform: 'YouTube', handle: '@MuhammadOmerTechWala', profile_url: 'https://www.youtube.com/@MuhammadOmerTechWala', icon_key: 'youtube' },
+        { platform: 'GitHub', handle: 'momerwahid2012-del', profile_url: 'https://github.com/momerwahid2012-del', icon_key: 'github' },
+        { platform: 'Facebook', handle: 'Visit my Facebook profile', profile_url: 'https://www.facebook.com/profile.php?id=61583906326508', icon_key: 'facebook' },
         { platform: 'Instagram', handle: '@muhammad_omer_2012', profile_url: 'https://www.instagram.com/muhammad_omer_2012/', icon_key: 'instagram' }
       ];
 
+      const SKILL_CATEGORIES = [
+        'AI & AI Tools',
+        'Frontend Development',
+        'Development Tools',
+        'Automation & Platforms',
+        'Currently Learning'
+      ];
+
       document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIconSun = document.getElementById('theme-icon-sun');
+      const themeIconMoon = document.getElementById('theme-icon-moon');
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeIconSun.classList.toggle('hidden', isDark);
+        themeIconMoon.classList.toggle('hidden', !isDark);
+      }
+
+      applyTheme(document.documentElement.dataset.theme || 'light');
+      themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem('portfolio-theme', nextTheme);
+        } catch (error) {
+          console.warn('Could not save theme preference:', error);
+        }
+      });
 
       // Mobile menu toggle
       const menuBtn = document.getElementById('mobile-menu-btn');
@@ -362,23 +711,35 @@
       function renderSocials(list) {
         const grid = document.getElementById('socials-grid');
         const valid = (list || []).filter((s) => safeHttpUrl(s.profile_url));
-        grid.innerHTML = valid.map((s) => {
+        const priority = ['linkedin', 'youtube', 'github', 'facebook'];
+        const profiles = priority.map((platform) => {
+          const fallback = DEFAULT_SOCIALS.find((social) => social.platform.toLowerCase() === platform);
+          const existing = valid.find((social) => String(social.platform || '').trim().toLowerCase() === platform);
+          return existing ? { ...fallback, ...existing } : fallback;
+        }).concat(valid.filter((social) => !priority.includes(String(social.platform || '').trim().toLowerCase())));
+        grid.innerHTML = profiles.filter(Boolean).map((s) => {
           const href = safeHttpUrl(s.profile_url);
           const customImg = safeHttpUrl(s.custom_icon_url);
+          const platform = String(s.platform || 'Social profile');
+          const savedHandle = String(s.handle || '').trim();
+          const genericFacebookLabel = platform.toLowerCase() === 'facebook' && /^(facebook profile|open profile)$/i.test(savedHandle);
+          const handle = genericFacebookLabel
+            ? 'Visit my Facebook profile'
+            : (savedHandle || `Visit my ${platform} profile`);
           const iconBox = customImg
             ? `<div class="w-11 h-11 rounded-xl overflow-hidden border border-slate-200 bg-white shrink-0">
-                 <img src="${escapeHtml(customImg)}" alt="${escapeHtml(s.platform)} icon" class="w-full h-full object-cover" />
+                 <img src="${escapeHtml(customImg)}" alt="${escapeHtml(platform)} icon" class="w-full h-full object-cover" />
                </div>`
             : `<div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                 ${getSocialIcon(s.icon_key, s.platform)}
+                 ${getSocialIcon(s.icon_key, platform)}
                </div>`;
           return `
-            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"
+            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(platform)} profile"
                class="card-hover group flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
               ${iconBox}
               <div class="min-w-0 flex-1">
-                <p class="font-display font-bold text-slate-900 text-sm">${escapeHtml(s.platform)}</p>
-                <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(s.handle || 'Open profile')}</p>
+                <p class="font-display font-bold text-slate-900 text-sm">${escapeHtml(platform)}</p>
+                <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(handle)}</p>
               </div>
               <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
@@ -390,47 +751,91 @@
         const container = document.getElementById('education-timeline');
         const items = (list && list.length) ? list : [{ institution: 'Rehan School', program: '', start_date: '', end_date: '', is_current: false, description: '' }];
         container.innerHTML = items.map((ed, idx) => {
+          const institution = ed.institution === 'Rehan School Online Academy' ? 'Rehan School' : ed.institution;
           const endLabel = ed.is_current ? 'Present' : (ed.end_date || '');
           const dateRange = ed.start_date && endLabel
             ? `${ed.start_date} – ${endLabel}`
             : (ed.start_date || endLabel || '');
-          const hasDetails = Boolean(ed.description && ed.description.trim());
+          const description = (ed.description || '').trim();
+          const containsPrivateDetails = /\bfoundation(?:\s+level)?\b|\bbatch\b|\broll(?:\s*(?:no\.?|number))?\b/i.test(description);
+          const learningFocus = description && !containsPrivateDetails ? description : '';
           return `
-            <div class="edu-card group rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 transition-all hover:border-blue-300 hover:bg-white ${hasDetails ? 'cursor-pointer' : ''}" data-edu-idx="${idx}">
+            <div class="edu-card group rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 transition-all hover:border-blue-300 hover:bg-white" data-edu-idx="${idx}">
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="flex items-start gap-4">
                   <div class="w-11 h-11 rounded-xl bg-blue-600/10 text-blue-700 flex items-center justify-center shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
                   </div>
                   <div>
-                    <h3 class="font-display text-lg font-bold text-slate-900">${escapeHtml(ed.institution)}</h3>
-                    ${ed.program ? `<p class="text-sm font-medium text-slate-600 mt-0.5">${escapeHtml(ed.program)}</p>` : ''}
+                    <h3 class="font-display text-lg font-bold text-slate-900">${escapeHtml(institution)}</h3>
+                    ${learningFocus ? `<p class="mt-1.5 text-sm text-slate-600 leading-relaxed"><span class="font-semibold text-slate-700">Learning focus:</span> ${escapeHtml(learningFocus)}</p>` : ''}
                   </div>
                 </div>
                 <div class="flex items-center gap-2">
                   ${dateRange ? `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">${escapeHtml(dateRange)}</span>` : ''}
-                  ${ed.is_current ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Present</span>' : ''}
-                  ${hasDetails ? '<span class="edu-chevron text-slate-400 text-xs font-semibold px-1.5">+ Details</span>' : ''}
                 </div>
               </div>
-              ${hasDetails ? `<div class="edu-details hidden mt-4 pt-4 border-t border-slate-200/80 text-sm text-slate-600 leading-relaxed">${escapeHtml(ed.description)}</div>` : ''}
             </div>
           `;
         }).join('');
-
-        container.querySelectorAll('.edu-card').forEach((card) => {
-          const details = card.querySelector('.edu-details');
-          if (!details) return;
-          card.addEventListener('click', () => {
-            const isHidden = details.classList.contains('hidden');
-            details.classList.toggle('hidden', !isHidden);
-            const chev = card.querySelector('.edu-chevron');
-            if (chev) chev.textContent = isHidden ? '− Hide' : '+ Details';
-          });
-        });
       }
 
-      let allCerts = [];
+      function getSkillIcon(iconKey) {
+        const paths = {
+          sparkles: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>',
+          code: '<path stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12"/>',
+          terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m7 9 3 3-3 3m6 0h4"/>',
+          database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>',
+          cloud: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 18a5 5 0 01-.4-9.98A6 6 0 0118 9a4.5 4.5 0 01-.5 9H7z"/>',
+          layers: '<path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>'
+        };
+        const iconPath = paths[iconKey] || paths.code;
+        return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">${iconPath}</svg>`;
+      }
+
+      function renderSkills(list, loadError) {
+        const grid = document.getElementById('skills-grid');
+        if (loadError) {
+          grid.innerHTML = `<p class="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">${escapeHtml(loadError)}</p>`;
+          return;
+        }
+
+        const statusClasses = {
+          Exploring: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          Learning: 'bg-amber-50 text-amber-700 border-amber-200',
+          'Used in Projects': 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        };
+        grid.innerHTML = SKILL_CATEGORIES.map((category, index) => {
+          const skills = (list || []).filter((skill) => skill.category === category);
+          if (!skills.length && category !== 'Currently Learning') return '';
+          const cards = skills.map((skill) => `
+            <article class="card-hover rounded-2xl bg-white border border-slate-200 p-5 flex flex-col min-h-44">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">${getSkillIcon(skill.icon_key)}</span>
+                <span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusClasses[skill.status] || 'bg-slate-100 text-slate-700 border-slate-200'}">${escapeHtml(skill.status)}</span>
+              </div>
+              <h4 class="mt-4 font-display text-base font-bold text-slate-900">${escapeHtml(skill.name)}</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">${escapeHtml(skill.description)}</p>
+            </article>
+          `).join('');
+          const emptyCopy = category === 'Currently Learning'
+            ? 'Current learning goals will appear here when added.'
+            : '';
+          return `
+            <section aria-labelledby="skill-category-${index}">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-bold tracking-widest text-blue-600">0${index + 1}</span>
+                <h3 id="skill-category-${index}" class="font-display text-lg sm:text-xl font-bold text-slate-900">${escapeHtml(category)}</h3>
+                <span class="h-px flex-1 bg-slate-200"></span>
+              </div>
+              ${cards
+                ? `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">${cards}</div>`
+                : `<p class="rounded-2xl border border-dashed border-slate-300 bg-white/70 px-5 py-4 text-sm text-slate-500">${emptyCopy}</p>`}
+            </section>
+          `;
+        }).join('');
+      }
+
       let activeCertFilter = 'all';
 
       function renderCertificates() {
@@ -441,14 +846,33 @@
         if (!allCerts.length) {
           grid.classList.add('hidden');
           filters.classList.add('hidden');
+          filters.innerHTML = '';
           empty.classList.remove('hidden');
           return;
         }
 
-        filters.classList.remove('hidden');
+        const categories = [...new Set(allCerts.map((cert) => cert.category || 'Certificate'))];
+        if (activeCertFilter !== 'all' && !categories.includes(activeCertFilter)) {
+          activeCertFilter = 'all';
+        }
+        const filterOptions = categories.length > 1
+          ? [['all', 'All'], ...categories.map((category) => [
+              category,
+              { Certificate: 'Certificates', Degree: 'Degrees', Achievement: 'Achievements' }[category] || category
+            ])]
+          : [];
+        filters.classList.toggle('hidden', filterOptions.length === 0);
+        filters.innerHTML = filterOptions.map(([value, label]) => `
+          <button type="button" data-cert-filter="${escapeHtml(value)}" aria-pressed="${value === activeCertFilter}"
+                  class="cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium ${value === activeCertFilter ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">
+            ${escapeHtml(label)}
+          </button>
+        `).join('');
         empty.classList.add('hidden');
         grid.classList.remove('hidden');
-        const filtered = activeCertFilter === 'all' ? allCerts : allCerts.filter((c) => c.category === activeCertFilter);
+        const filtered = activeCertFilter === 'all'
+          ? allCerts
+          : allCerts.filter((c) => (c.category || 'Certificate') === activeCertFilter);
         grid.innerHTML = filtered.length ? filtered.map((c) => {
           const img = safeHttpUrl(c.image_url);
           const url = safeHttpUrl(c.credential_url);
@@ -466,7 +890,7 @@
                   ${c.issue_date ? `<span class="text-xs font-medium text-slate-500">${escapeHtml(c.issue_date)}</span>` : ''}
                 </div>
                 <h3 class="font-display text-lg font-bold text-slate-900 leading-snug">${escapeHtml(c.title)}</h3>
-                ${c.issuer ? `<p class="text-xs font-semibold text-slate-500 mt-1">${escapeHtml(c.issuer)}</p>` : ''}
+                ${c.issuer ? `<p class="text-xs font-semibold text-slate-500 mt-1">Issued by ${escapeHtml(c.issuer)}</p>` : ''}
                 ${c.description ? `<p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">${escapeHtml(c.description)}</p>` : '<div class="flex-1"></div>'}
                 ${url ? `<div class="mt-4 pt-4 border-t border-slate-100"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-600 hover:underline"><span>View Credential</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg></a></div>` : ''}
               </div>
@@ -475,87 +899,176 @@
         }).join('') : '<p class="text-sm text-slate-500 col-span-full">No items in this category yet.</p>';
       }
 
-      document.querySelectorAll('.cert-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeCertFilter = btn.dataset.certFilter;
-          document.querySelectorAll('.cert-filter-btn').forEach((b) => {
-            const active = b.dataset.certFilter === activeCertFilter;
-            b.className = active
-              ? 'cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white'
-              : 'cert-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
-          });
-          renderCertificates();
-        });
+      document.getElementById('cert-filters').addEventListener('click', (event) => {
+        const button = event.target instanceof Element ? event.target.closest('.cert-filter-btn') : null;
+        if (!button) return;
+        activeCertFilter = button.dataset.certFilter;
+        renderCertificates();
       });
 
-      function actionLabelForType(type) {
-        if (type === 'product') return 'Visit Product';
-        if (type === 'link') return 'Visit Link';
-        return 'Open Project';
+      const FEATURED_PROJECTS = [
+        {
+          key: 'sitepulse',
+          title: 'SitePulse',
+          matches: (title) => title === 'sitepulse',
+          description: 'Scan a site to review its SSL status, uptime, broken links, speed, and DNS checks.',
+          imageAlt: 'Screenshot of the SitePulse website-checking interface',
+          technologies: ['React', 'Tailwind CSS', 'JavaScript']
+        },
+        {
+          key: 'quiz-challenge',
+          title: 'Quiz Challenge',
+          matches: (title) => title.includes('quiz challenge'),
+          description: 'Choose a difficulty, answer timed tech questions, and review your score, percentage, and grade. The results screen can generate a certificate.',
+          imageAlt: 'Screenshot of the Quiz Challenge quiz interface',
+          technologies: ['HTML', 'CSS', 'JavaScript'],
+          githubUrl: 'https://github.com/momerwahid2012-del/Quiz-App'
+        },
+        {
+          key: 'prime-number-checker',
+          title: 'Prime Number Checker',
+          matches: (title) => title === 'prime number checker',
+          description: 'Check a number for primality, find primes in a range, explore factors, or view the prime spiral.',
+          imageAlt: 'Screenshot of the Prime Number Checker interface',
+          technologies: ['HTML', 'CSS', 'JavaScript']
+        }
+      ];
+
+      const WORK_DESCRIPTION_OVERRIDES = {
+        'Simple Alarm Clock': 'Manage multiple alarms with repeat days, sound options, snooze, and 12- or 24-hour time.',
+        'Basic Calculator': 'A calculator for addition, subtraction, multiplication, and division. Building it helped me practise handling button input and displaying results.',
+        'Tic-Tac-Toe Game': 'A two-player Tic-Tac-Toe game on a 3-by-3 grid. I practised tracking turns and checking the board for a winning line.',
+        'To-Do List App': 'A task list for adding tasks and marking them complete. Building it helped me practise responding to user input and updating the page.',
+        'Number Guessing Game': 'A number-guessing game where players try to find the hidden number.',
+        'Rock, Paper, Scissors Game': 'Play Rock, Paper, Scissors against the computer in different modes and challenges.',
+        'Calculator with GUI': 'A graphical calculator interface for carrying out calculations.',
+        'Contact Book': 'Store, find, and manage contact details in one place.'
+      };
+
+      function getFeaturedDefinition(item) {
+        const title = String(item.title || '').trim().toLowerCase();
+        return FEATURED_PROJECTS.find((project) => project.matches(title)) || null;
       }
 
-      function typeBadgeClass(type) {
-        if (type === 'product') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-        if (type === 'link') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-        return 'bg-blue-50 text-blue-700 border-blue-200';
+      function getLiveDemoUrl(rawUrl) {
+        const safeUrl = safeHttpUrl(rawUrl);
+        if (!safeUrl) return '';
+        const url = new URL(safeUrl);
+        const codePenEditorPath = url.pathname.match(/^\/editor\/([^/]+)\/pen\/([^/]+)/i);
+        if (url.hostname === 'codepen.io' && codePenEditorPath) {
+          url.pathname = `/${codePenEditorPath[1]}/pen/${codePenEditorPath[2]}`;
+        }
+        url.searchParams.delete('fbclid');
+        return url.href;
       }
 
-      function renderWorkCard(item) {
-        const destUrl = safeHttpUrl(item.destination_url);
-        const srcUrl = safeHttpUrl(item.source_code_url);
-        const imgUrl = safeHttpUrl(item.image_url);
-        const typeLabel = (item.type || 'project').replace(/^\w/, (c) => c.toUpperCase());
+      function getGithubUrl(item, project) {
+        const savedUrl = safeHttpUrl(item.source_code_url);
+        if (savedUrl) {
+          const host = new URL(savedUrl).hostname.toLowerCase();
+          if (host === 'github.com' || host === 'www.github.com') return savedUrl;
+        }
+        return safeHttpUrl(project?.githubUrl || '');
+      }
 
-        const imageBlock = imgUrl
-          ? `<div class="aspect-video w-full bg-slate-100 overflow-hidden border-b border-slate-100">
-               <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.title)} screenshot" loading="lazy"
-                    onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center text-slate-400 text-xs font-medium\\'>Image unavailable</div>'"
-                    class="w-full h-full object-cover" />
-             </div>`
-          : `<div class="aspect-video w-full bg-gradient-to-br from-slate-100 to-slate-200/70 border-b border-slate-100 flex items-center justify-center">
-               <svg class="w-9 h-9 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h12A2.25 2.25 0 0120.25 6v12A2.25 2.25 0 0118 20.25H6A2.25 2.25 0 013.75 18V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 15.75l4.95-4.95a2.25 2.25 0 013.182 0l4.95 4.95m-2.121-2.121l1.414-1.414a2.25 2.25 0 013.182 0l1.643 1.643"/></svg>
-             </div>`;
-
-        const primaryBtn = destUrl
-          ? `<a href="${escapeHtml(destUrl)}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-blue-600 transition-colors">
-               <span>${escapeHtml(actionLabelForType(item.type))}</span>
-               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>
-             </a>`
+      function renderFeaturedCard(item, project) {
+        const demoUrl = getLiveDemoUrl(item.destination_url);
+        const githubUrl = getGithubUrl(item, project);
+        const imageUrl = safeHttpUrl(item.image_url);
+        const image = imageUrl
+          ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')" class="h-full w-full object-cover" /><span class="hidden flex h-full items-center justify-center text-sm text-slate-400">Screenshot unavailable</span>`
+          : '<div class="flex h-full items-center justify-center text-sm text-slate-400">Screenshot unavailable</div>';
+        const technologyTags = project.technologies.map((technology) =>
+          `<span class="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-800">${escapeHtml(technology)}</span>`
+        ).join('');
+        const demoLink = demoUrl
+          ? `<a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-600">Live Demo<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg></a>`
           : '';
+        const githubLink = githubUrl
+          ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">GitHub</a>`
+          : '';
+        const detailsLink = `<a href="/projects/${escapeHtml(project.key)}.html" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">Project details</a>`;
 
-        const sourceBtn = srcUrl
-          ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition-colors">
-               <span>Source Code</span>
-             </a>`
+        return `
+          <article class="card-hover overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="aspect-video w-full overflow-hidden border-b border-slate-100 bg-slate-100">${image}</div>
+            <div class="flex h-full flex-col p-5 sm:p-6">
+              <h3 class="font-display text-xl font-bold leading-snug text-slate-900"><a href="/projects/${escapeHtml(project.key)}.html" class="hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">${escapeHtml(project.title)}</a></h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600" style="-webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden">${escapeHtml(project.description)}</p>
+              <div class="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">${technologyTags}</div>
+              <div class="mt-5 flex flex-wrap gap-2.5">${demoLink}${githubLink}${detailsLink}</div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderExperimentCard(item) {
+        const demoUrl = getLiveDemoUrl(item.destination_url);
+        const githubUrl = getGithubUrl(item, null);
+        const imageUrl = safeHttpUrl(item.image_url);
+        const description = WORK_DESCRIPTION_OVERRIDES[item.title] || item.description || '';
+        const image = imageUrl
+          ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.title)} project screenshot" loading="lazy" onerror="this.classList.add('hidden')" class="h-16 w-16 shrink-0 rounded-lg bg-slate-100 object-cover" />`
+          : '<span class="h-16 w-16 shrink-0 rounded-lg bg-slate-100"></span>';
+        const demoLink = demoUrl
+          ? `<a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold text-blue-700 hover:underline">Demo</a>`
+          : '';
+        const githubLink = githubUrl
+          ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold text-slate-700 hover:underline">GitHub</a>`
           : '';
 
         return `
-          <article class="card-hover rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col">
-            ${imageBlock}
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${typeBadgeClass(item.type)}">${escapeHtml(typeLabel)}</span>
-                ${item.category ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">${escapeHtml(item.category)}</span>` : ''}
-              </div>
-              <h3 class="font-display text-lg font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">${escapeHtml(item.description)}</p>
-              ${(primaryBtn || sourceBtn) ? `<div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">${primaryBtn}${sourceBtn}</div>` : ''}
+          <article class="flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:gap-4 sm:p-4">
+            ${image}
+            <div class="min-w-0 flex-1">
+              <h3 class="truncate font-display text-sm font-bold text-slate-900">${escapeHtml(item.title)}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600" style="-webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden">${escapeHtml(description)}</p>
             </div>
+            <div class="flex shrink-0 flex-col items-end gap-2">${demoLink}${githubLink}</div>
           </article>
         `;
       }
 
       let allWork = [];
       let activeFilter = 'all';
+      let allCerts = [];
+      let allSkills = [];
+
+      function renderHeroStats() {
+        const publishedProjects = allWork.filter((item) => item.type === 'project').length;
+        const listedCertificates = allCerts.filter((item) => item.category === 'Certificate').length;
+        document.getElementById('published-project-count').textContent = String(publishedProjects);
+        document.getElementById('certificate-count').textContent = String(listedCertificates);
+      }
 
       function renderWorkGrid() {
         const grid = document.getElementById('work-grid');
         const empty = document.getElementById('work-empty');
         const filters = document.getElementById('work-filters');
-        document.getElementById('work-loading').classList.add('hidden');
+        const featuredGrid = document.getElementById('featured-grid');
+        const moreExperiments = document.getElementById('more-experiments');
+        const featuredItems = FEATURED_PROJECTS
+          .map((project) => ({ project, item: allWork.find((work) => getFeaturedDefinition(work)?.key === project.key) }))
+          .filter((entry) => entry.item);
+        const seenTitles = new Set();
+        const experimentItems = allWork.filter((item) => {
+          if (getFeaturedDefinition(item)) return false;
+          const title = String(item.title || '').trim().toLowerCase();
+          if (seenTitles.has(title)) return false;
+          seenTitles.add(title);
+          return true;
+        });
 
+        document.getElementById('work-loading').classList.add('hidden');
+        document.getElementById('experiment-count').textContent = String(experimentItems.length);
+        document.getElementById('experiment-count-label').textContent = experimentItems.length === 1 ? 'project' : 'projects';
+
+        featuredGrid.innerHTML = featuredItems
+          .map(({ project, item }) => renderFeaturedCard(item, project))
+          .join('');
+        featuredGrid.classList.toggle('hidden', featuredItems.length === 0);
+
+        moreExperiments.hidden = experimentItems.length === 0;
         if (!allWork.length) {
           grid.classList.add('hidden');
           filters.classList.add('hidden');
@@ -563,13 +1076,19 @@
           return;
         }
 
-        filters.classList.remove('hidden');
-        const filtered = activeFilter === 'all' ? allWork : allWork.filter((w) => w.type === activeFilter);
         empty.classList.add('hidden');
+        if (!experimentItems.length) {
+          grid.classList.add('hidden');
+          filters.classList.add('hidden');
+          return;
+        }
+
+        filters.classList.remove('hidden');
+        const filtered = activeFilter === 'all' ? experimentItems : experimentItems.filter((item) => item.type === activeFilter);
         grid.classList.remove('hidden');
         grid.innerHTML = filtered.length
-          ? filtered.map(renderWorkCard).join('')
-          : '<p class="text-sm text-slate-500 col-span-full">No published items in this category yet.</p>';
+          ? filtered.map(renderExperimentCard).join('')
+          : '<p class="text-sm text-slate-500 lg:col-span-2">No experiments in this category.</p>';
       }
 
       document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -578,12 +1097,140 @@
           document.querySelectorAll('.filter-btn').forEach((b) => {
             const active = b.dataset.filter === activeFilter;
             b.className = active
-              ? 'filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-900 text-white'
-              : 'filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
+              ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white'
+              : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
           });
           renderWorkGrid();
         });
       });
+
+      const UPDATED_ABOUT_TEXT = 'I’m curious about how technology can make learning clearer and more accessible. I’m currently learning through small, hands-on projects, and next I’d like to explore practical AI applications. I hope to create useful technology videos for YouTube that share what I learn in a clear, approachable way.';
+      const LEGACY_ABOUT_TEXT = 'Hi! I\'m Muhammad Omer Tech Wala, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.';
+
+      function initContactForm(cfg) {
+        const form = document.getElementById('contact-form');
+        const submitButton = document.getElementById('contact-submit');
+        const successMessage = document.getElementById('contact-success');
+        const errorMessage = document.getElementById('contact-error');
+        let turnstile;
+        let widgetId;
+        let turnstileToken = '';
+        let turnstileLoadPromise;
+
+        const showMessage = (message, type) => {
+          successMessage.classList.toggle('hidden', type !== 'success');
+          errorMessage.classList.toggle('hidden', type !== 'error');
+          if (type === 'success') successMessage.textContent = message;
+          if (type === 'error') errorMessage.textContent = message;
+        };
+
+        const siteKey = cfg.TURNSTILE_SITE_KEY || '';
+        const supabaseConfigured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
+          !cfg.SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+          !cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+        if (!supabaseConfigured || !siteKey || siteKey.includes('YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY')) {
+          submitButton.disabled = true;
+          showMessage('The contact form is not configured yet. Please use the social profiles or Linktree instead.', 'error');
+        } else {
+          const loadTurnstile = () => {
+            if (window.turnstile) return Promise.resolve(window.turnstile);
+            if (turnstileLoadPromise) return turnstileLoadPromise;
+            turnstileLoadPromise = new Promise((resolve, reject) => {
+              window.onPortfolioTurnstileLoad = () => resolve(window.turnstile);
+              const script = document.createElement('script');
+              script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onPortfolioTurnstileLoad&render=explicit';
+              script.async = true;
+              script.defer = true;
+              script.onerror = () => reject(new Error('Spam protection could not be loaded. Please try again later.'));
+              document.head.appendChild(script);
+            });
+            return turnstileLoadPromise;
+          };
+
+          loadTurnstile().then((api) => {
+            turnstile = api;
+            widgetId = turnstile.render('#contact-turnstile', {
+              sitekey: siteKey,
+              theme: 'auto',
+              action: 'contact',
+              callback: (token) => {
+                turnstileToken = token;
+                submitButton.disabled = false;
+                showMessage('', '');
+              },
+              'expired-callback': () => {
+                turnstileToken = '';
+                submitButton.disabled = true;
+                showMessage('The security check expired. Please complete it again.', 'error');
+              },
+              'error-callback': () => {
+                turnstileToken = '';
+                submitButton.disabled = true;
+                showMessage('Spam protection could not be verified. Please refresh and try again.', 'error');
+              }
+            });
+          }).catch((error) => {
+            console.error('Contact form spam protection failed to load:', error);
+            submitButton.disabled = true;
+            showMessage('Spam protection could not be loaded. Please use the social profiles or Linktree instead.', 'error');
+          });
+        }
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          if (!turnstileToken) {
+            showMessage('Complete the security check before sending your message.', 'error');
+            return;
+          }
+
+          submitButton.disabled = true;
+          showMessage('', '');
+          const originalLabel = submitButton.textContent;
+          submitButton.textContent = 'Sending…';
+
+          try {
+            const response = await fetch(`${cfg.SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/contact-form`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                apikey: cfg.SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`
+              },
+              body: JSON.stringify({
+                name: document.getElementById('contact-name').value.trim(),
+                email: document.getElementById('contact-email').value.trim(),
+                message: document.getElementById('contact-message').value.trim(),
+                website: document.getElementById('contact-website').value,
+                turnstileToken
+              })
+            });
+            let result = {};
+            try {
+              result = await response.json();
+            } catch (error) {
+              console.error('Contact form returned an unreadable response:', error);
+            }
+            if (!response.ok || result.ok !== true) {
+              throw new Error(result.message || 'Your message could not be sent. Please try again later.');
+            }
+
+            form.reset();
+            turnstileToken = '';
+            turnstile.reset(widgetId);
+            submitButton.disabled = true;
+            showMessage('Thanks for reaching out. Your message has been sent.', 'success');
+          } catch (error) {
+            console.error('Contact form submission failed:', error);
+            turnstileToken = '';
+            if (turnstile) turnstile.reset(widgetId);
+            submitButton.disabled = true;
+            showMessage(error instanceof Error ? error.message : 'Your message could not be sent. Please try again later.', 'error');
+          } finally {
+            submitButton.textContent = originalLabel;
+          }
+        });
+      }
 
       function applySettings(settings) {
         if (!settings) return;
@@ -591,26 +1238,38 @@
         document.getElementById('nav-brand').textContent = brand;
         document.getElementById('hero-brand').textContent = brand;
         document.getElementById('footer-brand').textContent = brand;
+        document.getElementById('footer-copyright-brand').textContent = brand;
         if (settings.hero_heading) document.getElementById('hero-heading').textContent = settings.hero_heading;
         if (settings.hero_subtitle) document.getElementById('hero-subtitle').textContent = settings.hero_subtitle;
-        if (settings.about_text) document.getElementById('about-text').textContent = settings.about_text;
-        if (settings.seo_title) document.title = settings.seo_title;
+        if (settings.about_text) {
+          const savedAbout = settings.about_text.trim();
+          document.getElementById('about-text').textContent = savedAbout === LEGACY_ABOUT_TEXT ? UPDATED_ABOUT_TEXT : savedAbout;
+        }
+        if (settings.seo_title) {
+          document.title = settings.seo_title;
+          const ogTitle = document.querySelector('meta[property="og:title"]');
+          const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+          if (ogTitle) ogTitle.content = settings.seo_title;
+          if (twitterTitle) twitterTitle.content = settings.seo_title;
+        }
+        if (settings.seo_description) {
+          const description = document.querySelector('meta[name="description"]');
+          const ogDescription = document.querySelector('meta[property="og:description"]');
+          const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+          if (description) description.content = settings.seo_description;
+          if (ogDescription) ogDescription.content = settings.seo_description;
+          if (twitterDescription) twitterDescription.content = settings.seo_description;
+        }
 
         const linktree = safeHttpUrl(settings.linktree_url);
         if (linktree) {
-          const navBtn = document.getElementById('nav-contact-btn');
-          const mobBtn = document.getElementById('mobile-contact-btn');
           const footerBtn = document.getElementById('footer-contact-btn');
-          const heroBtn = document.getElementById('hero-contact-btn');
+          const contactBtn = document.getElementById('contact-linktree-btn');
 
-          [navBtn, mobBtn, footerBtn].forEach((el) => {
+          [footerBtn, contactBtn].forEach((el) => {
             el.href = linktree;
             el.classList.remove('hidden');
           });
-          heroBtn.href = linktree;
-          heroBtn.target = '_blank';
-          heroBtn.rel = 'noopener noreferrer';
-          document.getElementById('hero-secondary-label').textContent = 'Connect on Linktree';
         }
       }
 
@@ -619,6 +1278,7 @@
         renderEducation([]);
 
         const cfg = window.PORTFOLIO_CONFIG || {};
+        initContactForm(cfg);
         const configured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
           !cfg.SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
           !cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
@@ -626,6 +1286,7 @@
         if (!configured || !window.supabase) {
           allWork = [];
           allCerts = [];
+          renderSkills([], 'Skills are unavailable until Supabase is configured.');
           renderWorkGrid();
           renderCertificates();
           return;
@@ -633,32 +1294,41 @@
 
         try {
           const client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-          const [settingsRes, socialsRes, workRes, eduRes, certRes] = await Promise.all([
+          const [settingsRes, socialsRes, workRes, eduRes, certRes, skillsRes] = await Promise.all([
             client.from('site_settings').select('*').eq('id', 1).maybeSingle(),
             client.from('social_profiles').select('*').eq('enabled', true).order('sort_order', { ascending: true }),
             client.from('work_items').select('*').eq('status', 'published').order('sort_order', { ascending: true }),
             client.from('education_items').select('*').eq('enabled', true).order('sort_order', { ascending: true }),
-            client.from('certificates').select('*').eq('enabled', true).order('sort_order', { ascending: true })
+            client.from('certificates').select('*').eq('enabled', true).order('sort_order', { ascending: true }),
+            client.from('skills').select('*').eq('enabled', true).order('sort_order', { ascending: true })
           ]);
+
+          if (workRes.error) throw workRes.error;
+          if (certRes.error) throw certRes.error;
 
           if (settingsRes.data) applySettings(settingsRes.data);
           if (socialsRes.data && socialsRes.data.length) renderSocials(socialsRes.data);
           if (eduRes.data && eduRes.data.length) renderEducation(eduRes.data);
 
           allCerts = certRes.data || [];
-          renderCertificates();
-
           allWork = workRes.data || [];
-          const featured = allWork.filter((w) => w.featured);
-          if (featured.length) {
-            document.getElementById('featured-section').classList.remove('hidden');
-            document.getElementById('featured-grid').innerHTML = featured.map(renderWorkCard).join('');
+          renderHeroStats();
+          renderCertificates();
+          allSkills = skillsRes.data || [];
+          if (skillsRes.error) {
+            console.error('Failed to load skills:', skillsRes.error);
+            renderSkills([], 'Skills could not be loaded. Please try again later.');
+          } else {
+            renderSkills(allSkills, '');
           }
+
           renderWorkGrid();
         } catch (err) {
           console.error('Failed to load portfolio data:', err);
           allWork = [];
           allCerts = [];
+          allSkills = [];
+          renderSkills([], 'Skills could not be loaded. Please try again later.');
           renderWorkGrid();
           renderCertificates();
         }

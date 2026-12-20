@@ -32,10 +32,8 @@ Build a **brand-new, modern, polished, English-only** personal portfolio website
 - HTML descriptions must be **sanitized into plain text** (never executed as raw HTML).
 - `day_number` is stored only as internal migration metadata and **never shown publicly**.
 - `source_code_url` is empty on all 14 records and must remain empty until the owner adds one.
-- **Known issues to flag in Admin for owner review:**
-  1. **ID 8 (`Number Guessing Game`):** Description incorrectly describes a To-Do List app.
-  2. **ID 10 (`Calculator with GUI`):** Description ends with an incomplete fragment (`"Ad"`).
-  3. **CodePen `/editor/` URLs (IDs 5–14)** and **URLs with `fbclid` tracking parameters (IDs 2–4, 11–13):** Flagged for link testing/cleanup before publishing.
+- **Legacy copy corrections:** IDs 1, 3, 5–11, and 14 receive concise descriptions through the importer and SQL correction statements. Run those statements for an existing database; they do not delete work items.
+- **Links to review:** CodePen `/editor/` URLs (IDs 5–14) and URLs with `fbclid` tracking parameters (IDs 2–4, 11–13) remain flagged for testing/cleanup before publishing.
 
 ---
 
@@ -229,7 +227,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 +-----------------------------------------------------------------------------+
 |  Total Entries: 14    |    Published: 0    |    Draft / Unpublished: 14     |
 +-----------------------------------------------------------------------------+
-|  [!] Migration Review Needed (2 content issues, 10 editor URLs to verify)   |
+|  [!] Migration Review Needed (10 editor URLs to verify)                    |
 +-----------------------------------------------------------------------------+
 |  WORK ITEMS                                              [ + Add New Work ] |
 |                                                                             |
@@ -238,14 +236,14 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 |  1. Quiz Challenge       (*)    Project  Draft    -              [Edit][Pub]|
 |  2. Basic Quiz App              Project  Draft    fbclid URL     [Edit][Pub]|
 |  ...                                                                        |
-|  8. Number Guessing Game        Project  Draft    [!] Wrong desc [Edit][Pub]|
-|  10. Calculator with GUI        Project  Draft    [!] Ends "Ad"  [Edit][Pub]|
+|  8. Number Guessing Game        Project  Draft    Editor URL     [Edit][Pub]|
+|  10. Calculator with GUI        Project  Draft    Editor URL     [Edit][Pub]|
 +-----------------------------------------------------------------------------+
 ```
 
 **How it works:**
 1. Displays real counts from `work_items`.
-2. Shows clear warning badges on imported backup items that need fixing (e.g., ID 8's To-Do List description, ID 10's `"Ad"` fragment, and CodePen `/editor/` URLs).
+2. Shows clear warning badges on imported backup items that need link testing or cleanup, including CodePen `/editor/` URLs.
 3. Clicking **[Edit]** opens the Editor + Live Preview; clicking **[Pub]** opens a preview confirmation before making the item visible on `/`.
 4. Clicking **[Unpublish]** immediately hides a published item from `/` without deleting it.
 

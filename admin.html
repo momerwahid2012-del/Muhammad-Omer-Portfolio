@@ -4,133 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Private administration dashboard for managing the Muhammad Omer Tech Wala portfolio." />
   <title>Admin Dashboard — Muhammad Omer Tech Wala</title>
+  <meta name="theme-color" content="#07111f" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --admin-navy: #07111f;
+      --admin-blue: #2563eb;
+      --admin-border: #e2e8f0;
+      --admin-muted: #64748b;
+    }
+    body.admin-body {
+      background:
+        radial-gradient(ellipse at 86% 0%, rgba(37, 99, 235, .09), transparent 34rem),
+        #f8fafc;
+    }
+    .admin-tab-btn {
+      border: 1px solid transparent;
+      border-radius: .75rem;
+      color: #475569;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .admin-tab-btn:hover { background: #f1f5f9; color: #0f172a; }
+    .admin-tab-btn[aria-selected="true"] {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .admin-tab-btn:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    .overflow-x-auto table { min-width: 740px; }
+    .admin-field:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
-  <!-- Education Modal -->
-  <div id="edu-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display text-lg font-bold text-slate-900">Education Entry</h3>
-        <button id="close-edu-modal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <form id="edu-form" class="space-y-3.5">
-        <input id="e-id" type="hidden" />
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Institution *</label>
-          <input id="e-inst" type="text" required placeholder="Rehan School" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Program / Field (optional)</label>
-          <input id="e-prog" type="text" placeholder="e.g. AI &amp; Technology" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Start Date</label>
-            <input id="e-start" type="text" placeholder="Aug 2024" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">End Date</label>
-            <input id="e-end" type="text" placeholder="Jul 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
-          <input id="e-current" type="checkbox" class="rounded border-slate-300" />
-          <span>Currently studying here (shows Present)</span>
-        </label>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Details (optional, expandable on click)</label>
-          <textarea id="e-desc" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-3 items-center">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Sort Order</label>
-            <input id="e-order" type="number" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <label class="inline-flex items-center gap-2 text-sm text-slate-700 pt-4">
-            <input id="e-enabled" type="checkbox" checked class="rounded border-slate-300" />
-            <span>Enabled</span>
-          </label>
-        </div>
-        <div class="pt-3 flex justify-end gap-2">
-          <button id="e-delete-btn" type="button" class="hidden mr-auto px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600">Save</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Certificate Modal -->
-  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl my-6">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display text-lg font-bold text-slate-900">Certificate / Achievement</h3>
-        <button id="close-cert-modal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
-      </div>
-      <form id="cert-form" class="space-y-3.5">
-        <input id="c-id" type="hidden" />
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
-            <select id="c-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-              <option value="Certificate">Certificate</option>
-              <option value="Degree">Degree</option>
-              <option value="Achievement">Achievement</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Issue Date</label>
-            <input id="c-date" type="text" placeholder="Nov 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Title *</label>
-          <input id="c-title" type="text" required placeholder="e.g. AI Foundations Certificate" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Issuer / Organization</label>
-          <input id="c-issuer" type="text" placeholder="e.g. Google, Coursera, Rehan School" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Credential URL (optional)</label>
-          <input id="c-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Certificate Image (optional)</label>
-          <div class="flex gap-2">
-            <input id="c-img" type="url" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 flex items-center">
-              Upload
-              <input id="c-img-upload" type="file" accept="image/*" class="hidden" />
-            </label>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Description (optional)</label>
-          <textarea id="c-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-3 items-center">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Sort Order</label>
-            <input id="c-order" type="number" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <label class="inline-flex items-center gap-2 text-sm text-slate-700 pt-4">
-            <input id="c-enabled" type="checkbox" checked class="rounded border-slate-300" />
-            <span>Enabled</span>
-          </label>
-        </div>
-        <div class="pt-3 flex justify-end gap-2">
-          <button id="c-delete-btn" type="button" class="hidden mr-auto px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600">Save</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     tailwind.config = {
       theme: {
@@ -144,58 +66,185 @@
     };
   </script>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen font-sans antialiased">
+<body class="admin-body bg-slate-50 text-slate-900 min-h-screen font-sans antialiased">
+
+  <!-- Skill Modal -->
+  <div id="skill-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl my-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-bold text-slate-900">Skill or Tool</h3>
+        <button id="close-skill-modal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="skill-form" class="space-y-3.5">
+        <input id="sk-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Name *</label>
+          <input id="sk-name" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <select id="sk-category" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <option>AI &amp; AI Tools</option>
+              <option>Frontend Development</option>
+              <option>Development Tools</option>
+              <option>Automation &amp; Platforms</option>
+              <option>Currently Learning</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Honest Status *</label>
+            <select id="sk-status" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <option>Exploring</option>
+              <option>Learning</option>
+              <option>Used in Projects</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
+          <textarea id="sk-description" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Icon</label>
+            <select id="sk-icon" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <option value="sparkles">AI / Sparkles</option>
+              <option value="code">Code</option>
+              <option value="terminal">Terminal</option>
+              <option value="database">Database</option>
+              <option value="cloud">Cloud</option>
+              <option value="layers">Layers</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Sort Order</label>
+            <input id="sk-order" type="number" step="1" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+          <input id="sk-enabled" type="checkbox" checked class="rounded border-slate-300" />
+          <span>Enabled on public site</span>
+        </label>
+        <div class="pt-3 flex justify-end gap-2">
+          <button id="sk-delete-btn" type="button" class="hidden mr-auto px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Config Missing Banner -->
   <div id="config-warning" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-3 text-sm text-amber-900">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span><strong>Setup required:</strong> Add your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>config.js</code>, then run <code>supabase-setup.sql</code> in Supabase.</span>
+      <span><strong>Setup required:</strong> Add valid <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code> and <code>TURNSTILE_SITE_KEY</code> values in <code>config.js</code>, enable CAPTCHA in Supabase Auth, and review the README security notes before applying SQL.</span>
     </div>
   </div>
 
   <!-- Login View -->
   <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-7 sm:p-8">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold">MO</span>
+    <div class="w-full max-w-5xl grid lg:grid-cols-[1.05fr_.95fr] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10">
+      <aside class="hidden lg:flex flex-col justify-between bg-slate-950 p-10 text-white">
         <div>
-          <h1 class="font-display text-lg font-bold text-slate-900">Admin Sign In</h1>
-          <p class="text-xs text-slate-500">Muhammad Omer Tech Wala</p>
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-500 inline-flex items-center justify-center text-sm font-extrabold">MO</span>
+            <span class="text-sm font-semibold tracking-wide">MUHAMMAD OMER TECH WALA</span>
+          </div>
+          <p class="mt-16 text-xs font-semibold uppercase tracking-[.2em] text-blue-300">Private workspace</p>
+          <h1 class="mt-4 font-display text-4xl font-bold leading-tight">Manage your portfolio with clarity.</h1>
+          <p class="mt-4 max-w-sm text-sm leading-6 text-slate-300">Update projects, skills, education, certificates and site settings from one dashboard.</p>
         </div>
-      </div>
-
-      <form id="login-form" class="space-y-4">
-        <div>
-          <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1">Admin Email</label>
-          <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.com"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        <p class="text-xs text-slate-400">Administrator account sign-in required.</p>
+      </aside>
+      <div class="p-7 sm:p-10">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-sm font-extrabold lg:hidden">MO</span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[.16em] text-blue-700">Portfolio Admin</p>
+            <h2 class="font-display text-2xl font-bold text-slate-950">Sign in</h2>
+          </div>
         </div>
-        <div>
-          <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
-                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Administrator email</label>
+            <input id="login-email" type="email" required autocomplete="username" placeholder="you@example.com"
+                   class="admin-field w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password"
+                   class="admin-field w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div id="login-captcha" class="min-h-0" aria-label="Sign-in spam protection"></div>
+          <p id="login-captcha-note" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
+          <p id="login-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+          <button id="login-submit" type="submit"
+                  class="w-full py-3 px-4 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-blue-700 transition-colors">
+            Sign In
+          </button>
+          <button id="password-recovery-toggle" type="button" class="w-full text-sm font-semibold text-blue-700 hover:text-blue-900">
+            Forgot password?
+          </button>
+        </form>
+        <form id="password-recovery-form" class="hidden space-y-4" novalidate>
+          <p class="text-sm leading-6 text-slate-600">Enter your administrator email and we’ll send a password-reset link if the account is eligible.</p>
+          <div>
+            <label for="recovery-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Administrator email</label>
+            <input id="recovery-email" type="email" autocomplete="email" required
+                   class="admin-field w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div id="recovery-captcha" class="min-h-0" aria-label="Password recovery spam protection"></div>
+          <p id="recovery-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+          <p id="recovery-status" role="status" class="hidden text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></p>
+          <button id="recovery-submit" type="submit" class="w-full py-3 px-4 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-blue-700">
+            Send Reset Link
+          </button>
+          <button id="password-recovery-back" type="button" class="w-full text-sm font-semibold text-blue-700 hover:text-blue-900">
+            Back to sign in
+          </button>
+        </form>
+        <form id="password-update-form" class="hidden space-y-4">
+          <p class="text-sm leading-6 text-slate-600">Choose a new password for this administrator account.</p>
+          <div>
+            <label for="new-password" class="block text-sm font-semibold text-slate-700 mb-1.5">New password</label>
+            <input id="new-password" type="password" minlength="12" autocomplete="new-password" required
+                   class="admin-field w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <p class="text-xs text-slate-500">Use at least 12 characters and do not reuse another account’s password.</p>
+          <p id="password-update-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-blue-700">Update Password</button>
+        </form>
+        <div id="mfa-challenge-view" class="hidden">
+          <p class="text-sm leading-6 text-slate-600">Enter the current code from your authenticator app to finish signing in.</p>
+          <form id="mfa-challenge-form" class="mt-5 space-y-4">
+            <label for="mfa-login-code" class="block text-sm font-semibold text-slate-700">Authenticator code</label>
+            <input id="mfa-login-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
+                   class="admin-field w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm tracking-[.3em]" />
+            <p id="mfa-login-error" role="alert" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-slate-950 text-white text-sm font-semibold hover:bg-blue-700">Verify and Continue</button>
+            <button id="mfa-cancel" type="button" class="w-full text-sm font-semibold text-slate-600 hover:text-slate-900">Cancel sign in</button>
+          </form>
         </div>
-        <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
-        <button id="login-submit" type="submit"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition-colors">
-          Sign In
-        </button>
-      </form>
-      <div class="mt-6 pt-4 border-t border-slate-100 text-center">
-        <a href="./index.html" class="text-xs font-medium text-slate-500 hover:text-slate-800">&larr; Back to public portfolio</a>
+        <div class="mt-8 pt-5 border-t border-slate-100 text-center">
+          <a href="./index.html" class="text-xs font-medium text-slate-500 hover:text-slate-800">&larr; Back to public portfolio</a>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Dashboard View -->
   <div id="dashboard-view" class="hidden min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold">MO</span>
-          <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Admin Dashboard</span>
+          <div>
+            <span class="block font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">Portfolio Dashboard</span>
+            <span class="hidden sm:block text-[11px] text-slate-500">Muhammad Omer Tech Wala</span>
+          </div>
         </div>
         <div class="flex items-center gap-2 sm:gap-3">
+          <span id="admin-identity" class="hidden md:inline text-xs text-slate-500 max-w-48 truncate"></span>
           <a href="./index.html" target="_blank" rel="noopener noreferrer"
              class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
             View Site
@@ -207,21 +256,62 @@
         </div>
       </div>
       <!-- Tabs -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-5 overflow-x-auto border-t border-slate-100 text-sm font-medium">
-        <button type="button" data-tab="work" class="tab-btn py-3 border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">Work Items</button>
-        <button type="button" data-tab="education" class="tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Education</button>
-        <button type="button" data-tab="certificates" class="tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Certificates</button>
-        <button type="button" data-tab="socials" class="tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Social Profiles</button>
-        <button type="button" data-tab="settings" class="tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">Site Settings</button>
-      </div>
+      <nav aria-label="Dashboard sections" class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto border-t border-slate-100 py-2 text-sm font-medium">
+        <button type="button" data-tab="overview" aria-selected="true" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Overview</button>
+        <button type="button" data-tab="work" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Projects Manager</button>
+        <button type="button" data-tab="skills" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Skills Manager</button>
+        <button type="button" data-tab="education" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Education</button>
+        <button type="button" data-tab="certificates" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Certificates</button>
+        <button type="button" data-tab="socials" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Social Profiles</button>
+        <button type="button" data-tab="settings" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Site Settings</button>
+        <button type="button" data-tab="security" aria-selected="false" class="tab-btn admin-tab-btn px-3 py-2 whitespace-nowrap">Account &amp; Security</button>
+      </nav>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
       <!-- Global Status Toast -->
-      <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-slate-900"></div>
+      <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-slate-900"></div>
+
+      <section id="tab-overview" class="space-y-6">
+        <div class="rounded-3xl bg-slate-950 p-6 sm:p-8 text-white shadow-lg shadow-slate-900/10">
+          <p class="text-xs font-semibold uppercase tracking-[.18em] text-blue-300">Workspace</p>
+          <h1 class="mt-2 font-display text-2xl sm:text-3xl font-bold">Welcome back</h1>
+          <p class="mt-2 text-sm text-slate-300">A live summary of content managed by this dashboard.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Published projects</p>
+            <p id="overview-projects" class="mt-2 font-display text-3xl font-bold text-slate-950">—</p>
+            <p class="mt-1 text-xs text-slate-500">From the current Supabase records</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Published skills</p>
+            <p id="overview-skills" class="mt-2 font-display text-3xl font-bold text-slate-950">—</p>
+            <p class="mt-1 text-xs text-slate-500">Enabled skills on the public site</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Certificates</p>
+            <p id="overview-certificates" class="mt-2 font-display text-3xl font-bold text-slate-950">—</p>
+            <p class="mt-1 text-xs text-slate-500">Enabled certificate records</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Education entries</p>
+            <p id="overview-education" class="mt-2 font-display text-3xl font-bold text-slate-950">—</p>
+            <p class="mt-1 text-xs text-slate-500">Enabled education records</p>
+          </article>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <h2 class="font-display text-lg font-bold text-slate-900">Quick access</h2>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" data-open-tab="work" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Manage projects</button>
+            <button type="button" data-open-tab="skills" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Manage skills</button>
+            <button type="button" data-open-tab="security" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Account security</button>
+          </div>
+        </div>
+      </section>
 
       <!-- TAB 1: WORK ITEMS -->
-      <section id="tab-work" class="space-y-6">
+      <section id="tab-work" class="hidden space-y-6">
         <!-- Stats -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-5">
@@ -245,7 +335,7 @@
 
         <!-- Actions Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-display text-xl font-bold text-slate-900">Manage Work</h2>
+          <h2 class="font-display text-xl font-bold text-slate-900">Projects Manager</h2>
           <div class="flex flex-wrap items-center gap-2.5">
             <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
               <span>Import Backup JSON</span>
@@ -276,6 +366,21 @@
             </table>
           </div>
         </div>
+      </section>
+
+      <!-- TAB 2: SKILLS -->
+      <section id="tab-skills" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-900">Skills &amp; Tools</h2>
+            <p class="text-sm text-slate-500">Manage the skills shown publicly. Use the up/down controls to reorder within a category.</p>
+          </div>
+          <button id="add-skill-btn" type="button"
+                  class="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
+            + Add Skill
+          </button>
+        </div>
+        <div id="skills-admin-list" class="space-y-8" aria-live="polite"></div>
       </section>
 
       <!-- TAB 2: EDUCATION -->
@@ -370,6 +475,63 @@
             </button>
           </div>
         </form>
+      </section>
+
+      <section id="tab-security" class="hidden max-w-3xl space-y-5">
+        <div>
+          <h2 class="font-display text-xl font-bold text-slate-900">Account &amp; Security</h2>
+          <p class="text-sm text-slate-500">Review this account’s sign-in protections and manage authenticator MFA.</p>
+        </div>
+        <div id="security-policy-warning" class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+          <strong>Verify database authorization before production use.</strong>
+          The updated setup SQL requires a trusted <code>app_metadata.portfolio_admin</code> claim and AAL2 for table and image operations. Existing deployed databases may still have the former broad policies; this workspace edit has not changed production. Provision the claim, enroll MFA, inspect all live policies, then stage and obtain approval before applying the migration to avoid locking out the current account.
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Signed-in account</p>
+            <p id="security-email" class="mt-2 break-all text-sm font-semibold text-slate-900">—</p>
+            <p id="security-assurance" class="mt-2 text-sm text-slate-600">Checking sign-in assurance…</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5">
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Spam protection</p>
+            <p id="security-captcha-status" class="mt-2 text-sm font-semibold text-slate-900">Checking configuration…</p>
+            <p class="mt-1 text-xs leading-5 text-slate-500">Turnstile challenges are sent with sign-in and password-recovery requests when configured. Enable CAPTCHA in Supabase Auth as well.</p>
+          </article>
+        </div>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Authenticator MFA</h3>
+              <p class="mt-1 max-w-xl text-sm leading-6 text-slate-600">Enroll a TOTP authenticator, such as a password manager or authenticator app. Dashboard sign-in challenges verified factors; database enforcement requires the updated RLS policies to be applied after staging and approval.</p>
+            </div>
+            <button id="mfa-enroll-btn" type="button" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Set Up Authenticator</button>
+          </div>
+          <div id="mfa-enroll-panel" class="hidden mt-5 border-t border-slate-100 pt-5">
+            <ol class="list-decimal space-y-2 pl-5 text-sm text-slate-600">
+              <li>Scan this QR code in your authenticator app, or enter the setup key manually.</li>
+              <li>Enter the six-digit code to verify and finish enrollment.</li>
+            </ol>
+            <div class="mt-4 flex flex-col sm:flex-row items-start gap-5">
+              <img id="mfa-qr" alt="TOTP authenticator enrollment QR code" class="hidden h-48 w-48 rounded-xl border border-slate-200 bg-white p-2" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-700">Manual setup key</p>
+                <code id="mfa-secret" class="mt-1 block max-w-full break-all rounded-lg bg-slate-100 p-3 text-xs text-slate-800"></code>
+                <form id="mfa-enroll-form" class="mt-4 flex flex-wrap gap-2">
+                  <label for="mfa-enroll-code" class="sr-only">Authenticator verification code</label>
+                  <input id="mfa-enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit code"
+                         class="admin-field w-36 rounded-xl border border-slate-300 px-3 py-2 text-sm tracking-[.2em]" />
+                  <button type="submit" class="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Verify &amp; Enable</button>
+                  <button id="mfa-enroll-cancel" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div id="mfa-factors" class="mt-5 space-y-2" aria-live="polite"></div>
+        </article>
+        <div class="flex flex-wrap gap-3">
+          <button id="signout-all-btn" type="button" class="rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50">Sign out all sessions</button>
+          <p class="self-center text-xs text-slate-500">Signs this account out on other devices as well as this browser.</p>
+        </div>
       </section>
     </main>
   </div>
@@ -666,18 +828,36 @@
       const cfg = window.PORTFOLIO_CONFIG || {};
       const configured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
         !cfg.SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
-        !cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+        !cfg.SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY') &&
+        cfg.TURNSTILE_SITE_KEY && !cfg.TURNSTILE_SITE_KEY.includes('YOUR_');
 
       if (!configured) {
         document.getElementById('config-warning').classList.remove('hidden');
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.add('hidden');
         return;
       }
 
       const supabase = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+      const turnstileConfigured = Boolean(cfg.TURNSTILE_SITE_KEY && !cfg.TURNSTILE_SITE_KEY.includes('YOUR_'));
       let workItems = [];
       let socialItems = [];
       let eduItems = [];
       let certItems = [];
+      let skillItems = [];
+      let loginCaptchaWidget = null;
+      let recoveryCaptchaWidget = null;
+      let loginCaptchaToken = '';
+      let recoveryCaptchaToken = '';
+      let pendingMfaChallenge = null;
+      let pendingMfaEnrollment = null;
+      const SKILL_CATEGORIES = [
+        'AI & AI Tools',
+        'Frontend Development',
+        'Development Tools',
+        'Automation & Platforms',
+        'Currently Learning'
+      ];
 
       async function uploadImageToBucket(file) {
         if (!file) return null;
@@ -722,65 +902,445 @@
         setTimeout(() => t.classList.add('hidden'), 3200);
       }
 
-      // Auth state
+      function showAuthPanel(panel) {
+        document.getElementById('login-form').classList.toggle('hidden', panel !== 'login');
+        document.getElementById('password-recovery-form').classList.toggle('hidden', panel !== 'recovery');
+        document.getElementById('password-update-form').classList.toggle('hidden', panel !== 'password-update');
+        document.getElementById('mfa-challenge-view').classList.toggle('hidden', panel !== 'mfa');
+      }
+
+      function mountCaptchaWidgets() {
+        if (!turnstileConfigured) {
+          const note = document.getElementById('login-captcha-note');
+          note.textContent = 'Turnstile is not configured. Add the public site key and enable CAPTCHA in Supabase Auth before relying on sign-in spam protection.';
+          note.classList.remove('hidden');
+          document.getElementById('security-captcha-status').textContent = 'Not configured';
+          return;
+        }
+        document.getElementById('security-captcha-status').textContent = 'Loading Turnstile…';
+        if (!window.turnstile) return;
+        const callbacks = {
+          callback: (token) => { loginCaptchaToken = token; },
+          'expired-callback': () => { loginCaptchaToken = ''; },
+          'error-callback': () => { loginCaptchaToken = ''; }
+        };
+        loginCaptchaWidget = window.turnstile.render('#login-captcha', {
+          sitekey: cfg.TURNSTILE_SITE_KEY,
+          ...callbacks
+        });
+        document.getElementById('security-captcha-status').textContent = 'Turnstile site key configured';
+      }
+
+      function mountRecoveryCaptcha() {
+        if (!turnstileConfigured || !window.turnstile || recoveryCaptchaWidget !== null) return;
+        recoveryCaptchaWidget = window.turnstile.render('#recovery-captcha', {
+          sitekey: cfg.TURNSTILE_SITE_KEY,
+          callback: (token) => { recoveryCaptchaToken = token; },
+          'expired-callback': () => { recoveryCaptchaToken = ''; },
+          'error-callback': () => { recoveryCaptchaToken = ''; }
+        });
+      }
+
+      if (turnstileConfigured) {
+        const turnstileScript = document.createElement('script');
+        turnstileScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        turnstileScript.async = true;
+        turnstileScript.defer = true;
+        turnstileScript.addEventListener('load', () => {
+          mountCaptchaWidgets();
+          if (!document.getElementById('password-recovery-form').classList.contains('hidden')) mountRecoveryCaptcha();
+        }, { once: true });
+        turnstileScript.addEventListener('error', () => {
+          const note = document.getElementById('login-captcha-note');
+          note.textContent = 'Turnstile could not load. Check network access and site-key configuration, then retry.';
+          note.classList.remove('hidden');
+          document.getElementById('security-captcha-status').textContent = 'Turnstile failed to load';
+        }, { once: true });
+        document.head.appendChild(turnstileScript);
+      } else {
+        mountCaptchaWidgets();
+      }
+
+      function resetCaptcha(widgetId) {
+        if (!turnstileConfigured || !window.turnstile || widgetId === null) return;
+        window.turnstile.reset(widgetId);
+      }
+
+      function getCaptchaOptions(token) {
+        return turnstileConfigured ? { captchaToken: token } : {};
+      }
+
+      async function renderSecurityStatus(user) {
+        document.getElementById('security-email').textContent = user && user.email ? user.email : 'Email unavailable';
+        document.getElementById('admin-identity').textContent = user && user.email ? user.email : '';
+        const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (assuranceError) {
+          document.getElementById('security-assurance').textContent = `Unable to read MFA assurance: ${assuranceError.message}`;
+        } else {
+          document.getElementById('security-assurance').textContent = `Current level: ${assurance.currentLevel || 'unknown'}; next level: ${assurance.nextLevel || 'unknown'}`;
+        }
+        await renderMfaFactors();
+      }
+
+      async function renderMfaFactors() {
+        const container = document.getElementById('mfa-factors');
+        const { data, error } = await supabase.auth.mfa.listFactors();
+        container.replaceChildren();
+        if (error) {
+          const message = document.createElement('p');
+          message.className = 'text-sm text-red-700';
+          message.textContent = `Unable to load authenticator factors: ${error.message}`;
+          container.appendChild(message);
+          return;
+        }
+        const factors = (data.totp || []).concat(data.phone || []);
+        if (!factors.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-sm text-slate-500';
+          empty.textContent = 'No authenticator factors are enrolled on this account.';
+          container.appendChild(empty);
+          return;
+        }
+        factors.forEach((factor) => {
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3';
+          const info = document.createElement('p');
+          info.className = 'text-sm text-slate-700';
+          info.textContent = `${factor.friendly_name || 'Authenticator'} · ${factor.status || 'unverified'}`;
+          row.appendChild(info);
+          if (factor.status === 'verified') {
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50';
+            remove.textContent = 'Remove factor';
+            remove.addEventListener('click', async () => {
+              if (!confirm('Remove this MFA factor? You may need to verify another factor or re-enroll before the next sign-in.')) return;
+              const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+              if (removeError) return showToast(removeError.message, true);
+              showToast('MFA factor removed');
+              const { data: userData, error: userError } = await supabase.auth.getUser();
+              if (userError) return showToast(userError.message, true);
+              await renderSecurityStatus(userData.user);
+            });
+            row.appendChild(remove);
+          }
+          container.appendChild(row);
+        });
+      }
+
+      function setLoginError(message) {
+        const errorBox = document.getElementById('login-error');
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
+      }
+
       async function checkSession() {
-        const { data: { session } } = await supabase.auth.getSession();
-        const loggedIn = Boolean(session);
-        document.getElementById('login-view').classList.toggle('hidden', loggedIn);
-        document.getElementById('dashboard-view').classList.toggle('hidden', !loggedIn);
-        if (loggedIn) await loadAll();
+        const { data, error } = await supabase.auth.getSession();
+        if (error) {
+          document.getElementById('dashboard-view').classList.add('hidden');
+          document.getElementById('login-view').classList.remove('hidden');
+          showAuthPanel('login');
+          setLoginError(`Unable to verify the current session: ${error.message}`);
+          return;
+        }
+        if (new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery') {
+          document.getElementById('login-view').classList.remove('hidden');
+          document.getElementById('dashboard-view').classList.add('hidden');
+          showAuthPanel('password-update');
+          return;
+        }
+        const session = data.session;
+        if (!session) {
+          document.getElementById('login-view').classList.remove('hidden');
+          document.getElementById('dashboard-view').classList.add('hidden');
+          showAuthPanel('login');
+          return;
+        }
+
+        if (!session.user || !session.user.app_metadata || session.user.app_metadata.portfolio_admin !== true) {
+          const { error: signOutError } = await supabase.auth.signOut();
+          document.getElementById('login-view').classList.remove('hidden');
+          document.getElementById('dashboard-view').classList.add('hidden');
+          showAuthPanel('login');
+          setLoginError(signOutError
+            ? `This account is not authorized for the portfolio dashboard, and sign-out failed: ${signOutError.message}`
+            : 'This account is not authorized for the portfolio dashboard.');
+          return;
+        }
+
+        const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (assuranceError) {
+          document.getElementById('login-view').classList.remove('hidden');
+          document.getElementById('dashboard-view').classList.add('hidden');
+          showAuthPanel('login');
+          setLoginError(`Unable to verify MFA status: ${assuranceError.message}`);
+          return;
+        }
+        if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
+          const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
+          if (factorsError) {
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('dashboard-view').classList.add('hidden');
+            showAuthPanel('login');
+            setLoginError(`Unable to load MFA factors: ${factorsError.message}`);
+            return;
+          }
+          const factor = (factors.totp || []).find((item) => item.status === 'verified');
+          if (!factor) {
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('dashboard-view').classList.add('hidden');
+            showAuthPanel('login');
+            setLoginError('This account requires MFA, but no verified authenticator factor is available. Contact your project administrator.');
+            return;
+          }
+          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: factor.id });
+          if (challengeError) {
+            document.getElementById('login-view').classList.remove('hidden');
+            document.getElementById('dashboard-view').classList.add('hidden');
+            showAuthPanel('login');
+            setLoginError(`Could not start MFA verification: ${challengeError.message}`);
+            return;
+          }
+          pendingMfaChallenge = { factorId: factor.id, challengeId: challenge.id };
+          document.getElementById('login-view').classList.remove('hidden');
+          document.getElementById('dashboard-view').classList.add('hidden');
+          showAuthPanel('mfa');
+          document.getElementById('mfa-login-code').focus();
+          return;
+        }
+
+        showAuthPanel('login');
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        document.getElementById('admin-identity').textContent = session.user.email || '';
+        await loadAll();
+        await renderSecurityStatus(session.user);
       }
 
       document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const errBox = document.getElementById('login-error');
         errBox.classList.add('hidden');
+        if (turnstileConfigured && !loginCaptchaToken) {
+          setLoginError('Complete the Turnstile check before signing in.');
+          return;
+        }
         const email = document.getElementById('login-email').value.trim();
         const password = document.getElementById('login-password').value;
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+          options: getCaptchaOptions(loginCaptchaToken)
+        });
+        loginCaptchaToken = '';
+        resetCaptcha(loginCaptchaWidget);
         if (error) {
-          errBox.textContent = error.message;
-          errBox.classList.remove('hidden');
+          setLoginError(error.message);
           return;
         }
         await checkSession();
       });
 
-      document.getElementById('logout-btn').addEventListener('click', async () => {
+      document.getElementById('password-recovery-toggle').addEventListener('click', () => {
+        document.getElementById('recovery-email').value = document.getElementById('login-email').value.trim();
+        document.getElementById('recovery-error').classList.add('hidden');
+        document.getElementById('recovery-status').classList.add('hidden');
+        showAuthPanel('recovery');
+        mountRecoveryCaptcha();
+      });
+
+      document.getElementById('password-recovery-back').addEventListener('click', () => showAuthPanel('login'));
+
+      document.getElementById('password-recovery-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errorBox = document.getElementById('recovery-error');
+        const statusBox = document.getElementById('recovery-status');
+        errorBox.classList.add('hidden');
+        statusBox.classList.add('hidden');
+        if (turnstileConfigured && !recoveryCaptchaToken) {
+          errorBox.textContent = 'Complete the Turnstile check before requesting a reset.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        const email = document.getElementById('recovery-email').value.trim();
+        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const recoveryOptions = { redirectTo };
+        if (recoveryCaptchaToken) recoveryOptions.captchaToken = recoveryCaptchaToken;
+        const { error } = await supabase.auth.resetPasswordForEmail(email, recoveryOptions);
+        recoveryCaptchaToken = '';
+        resetCaptcha(recoveryCaptchaWidget);
+        if (error) {
+          errorBox.textContent = error.message;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        statusBox.textContent = 'If an eligible account uses this address, a password-reset link has been sent.';
+        statusBox.classList.remove('hidden');
+      });
+
+      document.getElementById('password-update-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errorBox = document.getElementById('password-update-error');
+        errorBox.classList.add('hidden');
+        const password = document.getElementById('new-password').value;
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) {
+          errorBox.textContent = error.message;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        window.history.replaceState(null, '', window.location.pathname);
+        document.getElementById('new-password').value = '';
+        await checkSession();
+        showToast('Password updated');
+      });
+
+      document.getElementById('mfa-challenge-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errorBox = document.getElementById('mfa-login-error');
+        errorBox.classList.add('hidden');
+        if (!pendingMfaChallenge) {
+          errorBox.textContent = 'MFA challenge is no longer active. Sign in again.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        const code = document.getElementById('mfa-login-code').value.trim();
+        const { error } = await supabase.auth.mfa.verify({
+          factorId: pendingMfaChallenge.factorId,
+          challengeId: pendingMfaChallenge.challengeId,
+          code
+        });
+        if (error) {
+          errorBox.textContent = error.message;
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        pendingMfaChallenge = null;
+        document.getElementById('mfa-login-code').value = '';
+        await checkSession();
+      });
+
+      document.getElementById('mfa-cancel').addEventListener('click', async () => {
+        pendingMfaChallenge = null;
         await supabase.auth.signOut();
         await checkSession();
       });
 
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const tab = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach((b) => {
-            const active = b.dataset.tab === tab;
-            b.className = active ? 'tab-btn py-3 border-b-2 border-blue-600 text-blue-600 whitespace-nowrap' : 'tab-btn py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap';
-          });
-          ['work', 'education', 'certificates', 'socials', 'settings'].forEach((t) => {
-            document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-          });
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        const { error } = await supabase.auth.signOut();
+        if (error) return showToast(error.message, true);
+        await checkSession();
+      });
+
+      document.getElementById('signout-all-btn').addEventListener('click', async () => {
+        if (!confirm('Sign out all active sessions for this account?')) return;
+        const { error } = await supabase.auth.signOut({ scope: 'global' });
+        if (error) return showToast(error.message, true);
+        await checkSession();
+      });
+
+      document.getElementById('mfa-enroll-btn').addEventListener('click', async () => {
+        const { data, error } = await supabase.auth.mfa.enroll({
+          factorType: 'totp',
+          friendlyName: 'Portfolio Admin'
         });
+        if (error) return showToast(error.message, true);
+        pendingMfaEnrollment = data.id;
+        const qr = document.getElementById('mfa-qr');
+        qr.src = data.totp.qr_code;
+        qr.classList.remove('hidden');
+        document.getElementById('mfa-secret').textContent = data.totp.secret;
+        document.getElementById('mfa-enroll-code').value = '';
+        document.getElementById('mfa-enroll-panel').classList.remove('hidden');
+        document.getElementById('mfa-enroll-code').focus();
+      });
+
+      document.getElementById('mfa-enroll-cancel').addEventListener('click', async () => {
+        if (pendingMfaEnrollment) {
+          const { error } = await supabase.auth.mfa.unenroll({ factorId: pendingMfaEnrollment });
+          if (error) return showToast(error.message, true);
+        }
+        pendingMfaEnrollment = null;
+        document.getElementById('mfa-enroll-panel').classList.add('hidden');
+        document.getElementById('mfa-qr').removeAttribute('src');
+        document.getElementById('mfa-secret').textContent = '';
+        await renderMfaFactors();
+      });
+
+      document.getElementById('mfa-enroll-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!pendingMfaEnrollment) return showToast('Start authenticator setup first.', true);
+        const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({
+          factorId: pendingMfaEnrollment
+        });
+        if (challengeError) return showToast(challengeError.message, true);
+        const { error } = await supabase.auth.mfa.verify({
+          factorId: pendingMfaEnrollment,
+          challengeId: challenge.id,
+          code: document.getElementById('mfa-enroll-code').value.trim()
+        });
+        if (error) return showToast(error.message, true);
+        pendingMfaEnrollment = null;
+        document.getElementById('mfa-enroll-panel').classList.add('hidden');
+        document.getElementById('mfa-qr').removeAttribute('src');
+        document.getElementById('mfa-secret').textContent = '';
+        document.getElementById('mfa-enroll-code').value = '';
+        showToast('Authenticator MFA enabled');
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        if (userError) return showToast(userError.message, true);
+        await renderSecurityStatus(userData.user);
+      });
+
+      function activateTab(tab) {
+        const validTabs = ['overview', 'work', 'skills', 'education', 'certificates', 'socials', 'settings', 'security'];
+        if (!validTabs.includes(tab)) return;
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn.dataset.tab === tab));
+        });
+        validTabs.forEach((name) => {
+          document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab);
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-open-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.openTab));
       });
 
       async function loadAll() {
-        const [wRes, sRes, eRes, cRes, setRes] = await Promise.all([
+        const [wRes, sRes, eRes, cRes, setRes, skillsRes] = await Promise.all([
           supabase.from('work_items').select('*').order('sort_order', { ascending: true }),
           supabase.from('social_profiles').select('*').order('sort_order', { ascending: true }),
           supabase.from('education_items').select('*').order('sort_order', { ascending: true }),
           supabase.from('certificates').select('*').order('sort_order', { ascending: true }),
-          supabase.from('site_settings').select('*').eq('id', 1).maybeSingle()
+          supabase.from('site_settings').select('*').eq('id', 1).maybeSingle(),
+          supabase.from('skills').select('*').order('sort_order', { ascending: true })
         ]);
+        const failures = [
+          ['projects', wRes.error],
+          ['social profiles', sRes.error],
+          ['education', eRes.error],
+          ['certificates', cRes.error],
+          ['site settings', setRes.error],
+          ['skills', skillsRes.error]
+        ].filter((entry) => entry[1]).map((entry) => `${entry[0]} (${entry[1].message})`);
+        if (failures.length) showToast(`Some dashboard data could not be loaded: ${failures.join('; ')}`, true);
         workItems = wRes.data || [];
         socialItems = sRes.data || [];
         eduItems = eRes.data || [];
         certItems = cRes.data || [];
+        skillItems = skillsRes.data || [];
         renderWorkTable();
+        renderSkillsList(skillsRes.error ? skillsRes.error.message : '');
         renderEduList();
         renderCertList();
         renderSocialsList();
+        document.getElementById('overview-projects').textContent = String(workItems.filter((item) => item.status === 'published').length);
+        document.getElementById('overview-skills').textContent = String(skillItems.filter((item) => item.enabled).length);
+        document.getElementById('overview-certificates').textContent = String(certItems.filter((item) => item.enabled).length);
+        document.getElementById('overview-education').textContent = String(eduItems.filter((item) => item.enabled).length);
         if (setRes.data) fillSettings(setRes.data);
       }
 
@@ -844,6 +1404,132 @@
           });
         });
       }
+
+      function renderSkillsList(loadError) {
+        const container = document.getElementById('skills-admin-list');
+        if (loadError) {
+          container.innerHTML = `<p class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">Could not load skills: ${escapeHtml(loadError)}</p>`;
+          return;
+        }
+
+        const sortedSkills = [...skillItems].sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        container.innerHTML = SKILL_CATEGORIES.map((category) => {
+          const items = sortedSkills.filter((skill) => skill.category === category);
+          const rows = items.map((skill, index) => `
+            <article class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-slate-900">${escapeHtml(skill.name)}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold border ${skill.status === 'Used in Projects' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : skill.status === 'Learning' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200'}">${escapeHtml(skill.status)}</span>
+                  <span class="text-xs ${skill.enabled ? 'text-emerald-700' : 'text-slate-500'}">${skill.enabled ? 'Public' : 'Hidden'}</span>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">${escapeHtml(skill.description || 'No description')}</p>
+                <p class="text-xs text-slate-400 mt-1">Order: ${escapeHtml(skill.sort_order)}</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex gap-1">
+                  <button type="button" data-skill-up="${escapeHtml(skill.id)}" aria-label="Move ${escapeHtml(skill.name)} up" ${index === 0 ? 'disabled' : ''} class="px-2 py-1 rounded border border-slate-200 text-slate-600 enabled:hover:bg-slate-100 disabled:opacity-40">↑</button>
+                  <button type="button" data-skill-down="${escapeHtml(skill.id)}" aria-label="Move ${escapeHtml(skill.name)} down" ${index === items.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded border border-slate-200 text-slate-600 enabled:hover:bg-slate-100 disabled:opacity-40">↓</button>
+                </div>
+                <button type="button" data-skill-edit="${escapeHtml(skill.id)}" class="text-xs font-semibold text-blue-600 hover:underline">Edit</button>
+              </div>
+            </article>
+          `).join('');
+          return `
+            <section aria-label="${escapeHtml(category)}">
+              <div class="flex items-center gap-3 mb-3">
+                <h3 class="font-display font-bold text-slate-800">${escapeHtml(category)}</h3>
+                <span class="h-px flex-1 bg-slate-200"></span>
+                <span class="text-xs text-slate-400">${items.length}</span>
+              </div>
+              <div class="space-y-2">${rows || '<p class="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">No skills in this category yet.</p>'}</div>
+            </section>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-skill-edit]').forEach((button) => {
+          button.addEventListener('click', () => openSkillModal(skillItems.find((skill) => skill.id === button.dataset.skillEdit)));
+        });
+        container.querySelectorAll('[data-skill-up]').forEach((button) => {
+          button.addEventListener('click', () => moveSkill(button.dataset.skillUp, -1));
+        });
+        container.querySelectorAll('[data-skill-down]').forEach((button) => {
+          button.addEventListener('click', () => moveSkill(button.dataset.skillDown, 1));
+        });
+      }
+
+      async function moveSkill(id, direction) {
+        const skill = skillItems.find((item) => item.id === id);
+        if (!skill) return;
+        const group = skillItems
+          .filter((item) => item.category === skill.category)
+          .sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+        const index = group.findIndex((item) => item.id === id);
+        const nextIndex = index + direction;
+        if (nextIndex < 0 || nextIndex >= group.length) return;
+
+        const reordered = [...group];
+        [reordered[index], reordered[nextIndex]] = [reordered[nextIndex], reordered[index]];
+        const updatedAt = new Date().toISOString();
+        const results = await Promise.all(reordered.map((item, position) =>
+          supabase.from('skills')
+            .update({ sort_order: position + 1, updated_at: updatedAt })
+            .eq('id', item.id)
+        ));
+        const failed = results.find((result) => result.error);
+        if (failed) showToast(failed.error.message, true);
+        else showToast('Skill order updated');
+        await loadAll();
+      }
+
+      function openSkillModal(skill) {
+        const nextOrder = Math.max(0, ...skillItems.map((item) => Number(item.sort_order) || 0)) + 1;
+        document.getElementById('sk-id').value = skill?.id || '';
+        document.getElementById('sk-name').value = skill?.name || '';
+        document.getElementById('sk-category').value = skill?.category || SKILL_CATEGORIES[0];
+        document.getElementById('sk-status').value = skill?.status || 'Exploring';
+        document.getElementById('sk-description').value = skill?.description || '';
+        document.getElementById('sk-icon').value = skill?.icon_key || 'code';
+        document.getElementById('sk-order').value = skill?.sort_order ?? nextOrder;
+        document.getElementById('sk-enabled').checked = skill ? Boolean(skill.enabled) : true;
+        document.getElementById('sk-delete-btn').classList.toggle('hidden', !skill);
+        document.getElementById('skill-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('add-skill-btn').addEventListener('click', () => openSkillModal(null));
+      document.getElementById('close-skill-modal').addEventListener('click', () => document.getElementById('skill-modal').classList.add('hidden'));
+
+      document.getElementById('skill-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const id = document.getElementById('sk-id').value;
+        const payload = {
+          name: document.getElementById('sk-name').value.trim(),
+          category: document.getElementById('sk-category').value,
+          status: document.getElementById('sk-status').value,
+          description: document.getElementById('sk-description').value.trim(),
+          icon_key: document.getElementById('sk-icon').value,
+          sort_order: Number(document.getElementById('sk-order').value || 0),
+          enabled: document.getElementById('sk-enabled').checked,
+          updated_at: new Date().toISOString()
+        };
+        const result = id
+          ? await supabase.from('skills').update(payload).eq('id', id)
+          : await supabase.from('skills').insert([payload]);
+        if (result.error) return showToast(result.error.message, true);
+        document.getElementById('skill-modal').classList.add('hidden');
+        showToast('Skill saved');
+        await loadAll();
+      });
+
+      document.getElementById('sk-delete-btn').addEventListener('click', async () => {
+        const id = document.getElementById('sk-id').value;
+        if (!id || !confirm('Delete this skill?')) return;
+        const { error } = await supabase.from('skills').delete().eq('id', id);
+        if (error) return showToast(error.message, true);
+        document.getElementById('skill-modal').classList.add('hidden');
+        showToast('Skill deleted');
+        await loadAll();
+      });
 
       // Live preview in modal
       function updatePreview() {
@@ -984,16 +1670,26 @@
         if (!file) return;
         try {
           const json = JSON.parse(await file.text());
+          const descriptionOverrides = {
+            1: 'A timed tech quiz with Easy, Medium, and Hard levels. It collects student details and shows a score, percentage, and grade.',
+            3: 'Manage multiple alarms with repeat days, sound options, snooze, and 12- or 24-hour time.',
+            5: 'A calculator for addition, subtraction, multiplication, and division. Building it helped me practise handling button input and displaying results.',
+            6: 'A two-player Tic-Tac-Toe game on a 3-by-3 grid. I practised tracking turns and checking the board for a winning line.',
+            7: 'A task list for adding tasks and marking them complete. Building it helped me practise responding to user input and updating the page.',
+            8: 'A number-guessing game where players try to find the hidden number.',
+            9: 'Play Rock, Paper, Scissors against the computer in different modes and challenges.',
+            10: 'A graphical calculator interface for carrying out calculations.',
+            11: 'Store, find, and manage contact details in one place.',
+            14: 'Check primes, explore factors and number ranges, or view the interactive prime spiral.'
+          };
           const rows = (json.projects || []).map((p) => {
             const warnings = [];
-            if (p.id === 8) warnings.push('CRITICAL: Description describes a To-Do List app.');
-            if (p.id === 10) warnings.push('CRITICAL: Description ends with incomplete "Ad".');
             if ((p.live_demo_url || '').includes('/editor/')) warnings.push('CodePen /editor/ URL needs verification.');
             if ((p.live_demo_url || '').includes('fbclid=')) warnings.push('Contains fbclid tracking parameter.');
             return {
               type: 'project',
               title: p.title,
-              description: stripHtml(p.description),
+              description: descriptionOverrides[p.id] || stripHtml(p.description),
               category: p.category || '',
               image_url: p.screenshot_url || '',
               destination_url: p.live_demo_url || '',
@@ -1296,6 +1992,14 @@
         if (error) return showToast(error.message, true);
         document.getElementById('linktree-hint').classList.toggle('hidden', Boolean(safeHttpUrl(payload.linktree_url)));
         showToast('Settings saved!');
+      });
+
+      supabase.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          document.getElementById('login-view').classList.remove('hidden');
+          document.getElementById('dashboard-view').classList.add('hidden');
+          showAuthPanel('password-update');
+        }
       });
 
       checkSession();
