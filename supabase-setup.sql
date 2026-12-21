@@ -1,42 +1,47 @@
 -- ============================================================================
--- Muhammad Omer Tech Wala — Portfolio Database, Security (RLS) & Backup Seed
+-- Muhammad Omer Portfolio — Portfolio Database, Security (RLS) & Backup Seed
 -- Run this once in your Supabase Project -> SQL Editor.
 -- ============================================================================
 
 -- 1. SITE SETTINGS
 create table if not exists public.site_settings (
   id integer primary key default 1 check (id = 1),
-  brand_name text not null default 'Muhammad Omer Tech Wala',
+  brand_name text not null default 'Muhammad Omer Portfolio',
   hero_heading text not null default 'Exploring AI. Building Ideas. Creating With Technology.',
   hero_subtitle text not null default 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
-  about_text text not null default 'I am Muhammad Omer Tech Wala. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
+  about_text text not null default 'I am Muhammad Omer. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
   linktree_url text not null default '',
-  seo_title text not null default 'Muhammad Omer Tech Wala | Official Portfolio',
-  seo_description text not null default 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.',
+  seo_title text not null default 'Muhammad Omer | Official Portfolio',
+  seo_description text not null default 'Explore the official portfolio of Muhammad Omer, featuring AI experiments, technology projects, skills and his digital learning journey.',
   updated_at timestamptz not null default now()
 );
 
 ALTER TABLE public.site_settings
-  ADD COLUMN IF NOT EXISTS brand_name text NOT NULL DEFAULT 'Muhammad Omer Tech Wala',
+  ADD COLUMN IF NOT EXISTS brand_name text NOT NULL DEFAULT 'Muhammad Omer Portfolio',
   ADD COLUMN IF NOT EXISTS hero_heading text NOT NULL DEFAULT 'Exploring AI. Building Ideas. Creating With Technology.',
   ADD COLUMN IF NOT EXISTS hero_subtitle text NOT NULL DEFAULT 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
-  ADD COLUMN IF NOT EXISTS about_text text NOT NULL DEFAULT 'I am Muhammad Omer Tech Wala. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
+  ADD COLUMN IF NOT EXISTS about_text text NOT NULL DEFAULT 'I am Muhammad Omer. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
   ADD COLUMN IF NOT EXISTS linktree_url text NOT NULL DEFAULT '',
-  ADD COLUMN IF NOT EXISTS seo_title text NOT NULL DEFAULT 'Muhammad Omer Tech Wala | Official Portfolio',
-  ADD COLUMN IF NOT EXISTS seo_description text NOT NULL DEFAULT 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.',
+  ADD COLUMN IF NOT EXISTS seo_title text NOT NULL DEFAULT 'Muhammad Omer | Official Portfolio',
+  ADD COLUMN IF NOT EXISTS seo_description text NOT NULL DEFAULT 'Explore the official portfolio of Muhammad Omer, featuring AI experiments, technology projects, skills and his digital learning journey.',
   ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
 
 ALTER TABLE public.site_settings
-  ALTER COLUMN seo_title SET DEFAULT 'Muhammad Omer Tech Wala | Official Portfolio',
-  ALTER COLUMN seo_description SET DEFAULT 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.';
+  ALTER COLUMN seo_title SET DEFAULT 'Muhammad Omer | Official Portfolio',
+  ALTER COLUMN seo_description SET DEFAULT 'Explore the official portfolio of Muhammad Omer, featuring AI experiments, technology projects, skills and his digital learning journey.';
 
 UPDATE public.site_settings
-SET seo_title = 'Muhammad Omer Tech Wala | Official Portfolio'
-WHERE id = 1 AND seo_title = 'Muhammad Omer Tech Wala — Portfolio';
+SET brand_name = 'Muhammad Omer Portfolio',
+    seo_title = 'Muhammad Omer | Official Portfolio',
+    updated_at = now()
+WHERE id = 1;
 
 UPDATE public.site_settings
-SET seo_description = 'Explore the official portfolio of Muhammad Omer Tech Wala, featuring AI experiments, technology projects, skills and his digital learning journey.'
-WHERE id = 1 AND seo_description = 'Personal portfolio of Muhammad Omer Tech Wala. Explore genuine projects, tools, and social profiles.';
+SET seo_description = 'Explore the official portfolio of Muhammad Omer, featuring AI experiments, technology projects, skills and his digital learning journey.'
+WHERE id = 1 AND seo_description IN (
+  'Explore the official portfolio of Muhammad Omer Portfolio, featuring AI experiments, technology projects, skills and his digital learning journey.',
+  'Personal portfolio of Muhammad Omer Portfolio. Explore genuine projects, tools, and social profiles.'
+);
 
 ALTER TABLE public.site_settings
   ALTER COLUMN hero_heading SET DEFAULT 'Exploring AI. Building Ideas. Creating With Technology.',
@@ -337,7 +342,7 @@ create policy "Admin delete portfolio images"
 
 -- 6. SEED INITIAL SITE SETTINGS
 insert into public.site_settings (id, brand_name)
-values (1, 'Muhammad Omer Tech Wala')
+values (1, 'Muhammad Omer Portfolio')
 on conflict (id) do nothing;
 
 -- 6b. SEED INITIAL EDUCATION (Rehan School)
@@ -378,7 +383,7 @@ insert into public.work_items (
 ) values
 (
   'project',
-  'Muhammad Omer Tech Wala Quiz Challenge',
+  'Muhammad Omer Portfolio Quiz Challenge',
   'A timed tech quiz with Easy, Medium, and Hard levels. It collects student details and shows a score, percentage, and grade.',
   'Webapp',
   'https://i.ibb.co/HLVx1p8v/image.png',

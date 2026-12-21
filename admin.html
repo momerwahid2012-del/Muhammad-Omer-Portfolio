@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Private administration dashboard for managing the Muhammad Omer Tech Wala portfolio." />
-  <title>Admin Dashboard — Muhammad Omer Tech Wala</title>
+  <meta name="description" content="Private administration dashboard for managing the Muhammad Omer Portfolio website." />
+  <title>Admin Dashboard — Muhammad Omer Portfolio</title>
   <meta name="theme-color" content="#07111f" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
@@ -148,7 +148,7 @@
         <div>
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-blue-500 inline-flex items-center justify-center text-sm font-extrabold">MO</span>
-            <span class="text-sm font-semibold tracking-wide">MUHAMMAD OMER TECH WALA</span>
+            <span class="text-sm font-semibold tracking-wide">MUHAMMAD OMER PORTFOLIO</span>
           </div>
           <p class="mt-16 text-xs font-semibold uppercase tracking-[.2em] text-blue-300">Private workspace</p>
           <h1 class="mt-4 font-display text-4xl font-bold leading-tight">Manage your portfolio with clarity.</h1>
@@ -240,7 +240,7 @@
           <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white inline-flex items-center justify-center text-xs font-extrabold">MO</span>
           <div>
             <span class="block font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">Portfolio Dashboard</span>
-            <span class="hidden sm:block text-[11px] text-slate-500">Muhammad Omer Tech Wala</span>
+            <span class="hidden sm:block text-[11px] text-slate-500">Muhammad Omer Portfolio</span>
           </div>
         </div>
         <div class="flex items-center gap-2 sm:gap-3">
@@ -1965,12 +1965,12 @@
 
       // Site settings
       function fillSettings(s) {
-        document.getElementById('set-brand').value = s.brand_name || 'Muhammad Omer Tech Wala';
+        document.getElementById('set-brand').value = s.brand_name || 'Muhammad Omer Portfolio';
         document.getElementById('set-hero-heading').value = s.hero_heading || '';
         document.getElementById('set-hero-subtitle').value = s.hero_subtitle || '';
         document.getElementById('set-about').value = s.about_text || '';
         document.getElementById('set-linktree').value = s.linktree_url || '';
-        document.getElementById('set-seo-title').value = s.seo_title || '';
+        document.getElementById('set-seo-title').value = s.seo_title || 'Muhammad Omer | Official Portfolio';
         document.getElementById('set-seo-desc').value = s.seo_description || '';
         document.getElementById('linktree-hint').classList.toggle('hidden', Boolean(safeHttpUrl(s.linktree_url)));
       }
