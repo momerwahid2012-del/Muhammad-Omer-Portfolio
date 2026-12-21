@@ -22,7 +22,7 @@ Build a **brand-new, modern, polished, English-only** personal portfolio website
   - Missing `source_code_url` = no source-code button rendered.
 - **Navigation (Exact Scope):** `Home`, `About`, `Work`, `Education`, `Socials`, `Contact` (Linktree button).
   - **No Content section** (no blog, video feed, TEDx catalogue, or media library).
-- **Education:** Display **Rehan School** only. Never show Foundation Level, Batch 11, Roll No 535, or day/task numbers.
+- **Education:** Display **Rehan School**.
 - **Socials:** Show each enabled platform individually with its recognizable icon, platform name as text, handle/label, and clickable link (initial 4: Facebook, YouTube `@MuhammadOmerTechWala`, LinkedIn `muhammad-omer-tech-wala`, Instagram `@muhammad_omer_2012`).
 - **Contact:** Opens the owner's **Linktree URL** in a new tab. No contact form, no private email/phone displayed. If Linktree URL is not yet configured in Admin Settings, hide the empty CTA rather than showing a broken button.
 
