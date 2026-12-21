@@ -9,7 +9,7 @@ create table if not exists public.site_settings (
   brand_name text not null default 'Muhammad Omer Portfolio',
   hero_heading text not null default 'Exploring AI. Building Ideas. Creating With Technology.',
   hero_subtitle text not null default 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
-  about_text text not null default 'I am Muhammad Omer. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
+  about_text text not null default 'Hi! I''m Muhammad Omer, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.',
   linktree_url text not null default '',
   seo_title text not null default 'Muhammad Omer | Official Portfolio',
   seo_description text not null default 'Explore the official portfolio of Muhammad Omer, featuring AI experiments, technology projects, skills and his digital learning journey.',
@@ -20,7 +20,7 @@ ALTER TABLE public.site_settings
   ADD COLUMN IF NOT EXISTS brand_name text NOT NULL DEFAULT 'Muhammad Omer Portfolio',
   ADD COLUMN IF NOT EXISTS hero_heading text NOT NULL DEFAULT 'Exploring AI. Building Ideas. Creating With Technology.',
   ADD COLUMN IF NOT EXISTS hero_subtitle text NOT NULL DEFAULT 'I''m a student passionate about Artificial Intelligence, technology and digital innovation. I enjoy exploring new tools, experimenting with ideas and building useful digital projects.',
-  ADD COLUMN IF NOT EXISTS about_text text NOT NULL DEFAULT 'I am Muhammad Omer. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
+  ADD COLUMN IF NOT EXISTS about_text text NOT NULL DEFAULT 'Hi! I''m Muhammad Omer, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.',
   ADD COLUMN IF NOT EXISTS linktree_url text NOT NULL DEFAULT '',
   ADD COLUMN IF NOT EXISTS seo_title text NOT NULL DEFAULT 'Muhammad Omer | Official Portfolio',
   ADD COLUMN IF NOT EXISTS seo_description text NOT NULL DEFAULT 'Explore the official portfolio of Muhammad Omer, featuring AI experiments, technology projects, skills and his digital learning journey.',
@@ -42,6 +42,11 @@ WHERE id = 1 AND seo_description IN (
   'Explore the official portfolio of Muhammad Omer Portfolio, featuring AI experiments, technology projects, skills and his digital learning journey.',
   'Personal portfolio of Muhammad Omer Portfolio. Explore genuine projects, tools, and social profiles.'
 );
+
+UPDATE public.site_settings
+SET about_text = 'Hi! I''m Muhammad Omer, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.',
+    updated_at = now()
+WHERE id = 1;
 
 ALTER TABLE public.site_settings
   ALTER COLUMN hero_heading SET DEFAULT 'Exploring AI. Building Ideas. Creating With Technology.',

@@ -366,7 +366,7 @@
           <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Introduction</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">About</h2>
           <p id="about-text" class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            I’m curious about how technology can make learning clearer and more accessible. I’m currently learning through small, hands-on projects, and next I’d like to explore practical AI applications. I hope to create useful technology videos for YouTube that share what I learn in a clear, approachable way.
+            Hi! I'm Muhammad Omer, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.
           </p>
         </div>
         <figure class="mx-auto w-full max-w-xs md:ml-auto md:mr-0">
@@ -1166,8 +1166,12 @@
         });
       });
 
-      const UPDATED_ABOUT_TEXT = 'I’m curious about how technology can make learning clearer and more accessible. I’m currently learning through small, hands-on projects, and next I’d like to explore practical AI applications. I hope to create useful technology videos for YouTube that share what I learn in a clear, approachable way.';
-      const LEGACY_ABOUT_TEXT = 'Hi! I\'m Muhammad Omer, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.';
+      const UPDATED_ABOUT_TEXT = "Hi! I'm Muhammad Omer, a student with a passion for Artificial Intelligence, technology, and innovation. I enjoy exploring AI tools, experimenting with new ideas, and creating practical digital projects. I believe technology gives us amazing opportunities to learn, solve problems, and bring creative ideas to life. Through this portfolio, I share my projects, learning experiences, achievements, and progress as I continue developing my skills. My goal is to keep learning, keep creating, and use technology to make a positive difference.";
+      const LEGACY_ABOUT_TEXTS = [
+        'I’m curious about how technology can make learning clearer and more accessible. I’m currently learning through small, hands-on projects, and next I’d like to explore practical AI applications. I hope to create useful technology videos for YouTube that share what I learn in a clear, approachable way.',
+        'I am Muhammad Omer. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.',
+        'I am Muhammad Omer Portfolio. I enjoy exploring artificial intelligence, learning modern technology, and turning practical ideas into working digital projects.'
+      ];
 
       function initContactForm(cfg) {
         const form = document.getElementById('contact-form');
@@ -1305,7 +1309,9 @@
         if (settings.hero_subtitle) document.getElementById('hero-subtitle').textContent = settings.hero_subtitle;
         if (settings.about_text) {
           const savedAbout = settings.about_text.trim();
-          document.getElementById('about-text').textContent = savedAbout === LEGACY_ABOUT_TEXT ? UPDATED_ABOUT_TEXT : savedAbout;
+          const shouldReplaceLegacy = LEGACY_ABOUT_TEXTS.includes(savedAbout) ||
+            savedAbout.includes('Muhammad Omer Tech Wala');
+          document.getElementById('about-text').textContent = shouldReplaceLegacy ? UPDATED_ABOUT_TEXT : savedAbout;
         }
         if (settings.seo_title) {
           document.title = settings.seo_title;
