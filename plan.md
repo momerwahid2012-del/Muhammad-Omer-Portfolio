@@ -1,4 +1,4 @@
-# Implementation Plan — Muhammad Omer Tech Wala Personal Portfolio
+# Implementation Plan — Muhammad Omer Portfolio Personal Portfolio
 
 **Date:** 16 December 2026  
 **Source of Truth:** PRD (15 December 2026) & `rehan-project-backup-2026-12-12(1).json`  
@@ -9,10 +9,10 @@
 ## 1. What We Understand
 
 ### 1.1 Product Goal
-Build a **brand-new, modern, polished, English-only** personal portfolio website for **Muhammad Omer Tech Wala**, paired with a **private, authenticated Admin Dashboard** so the owner can manage all projects, products, links, social profiles, and site settings without editing code.
+Build a **brand-new, modern, polished, English-only** personal portfolio website for **Muhammad Omer Portfolio**, paired with a **private, authenticated Admin Dashboard** so the owner can manage all projects, products, links, social profiles, and site settings without editing code.
 
 ### 1.2 Non-Negotiable Rules & Constraints
-- **Brand Name:** Always **Muhammad Omer Tech Wala**.
+- **Brand Name:** Always **Muhammad Omer Portfolio**.
 - **Public Access:** Open to anyone on the internet; **no visitor login** or sign-up.
 - **Fresh Visual Design:** Do **not** copy, imitate, or reskin the legacy site (`https://coding-projects-0c0g.onrender.com/`).
 - **Ease of Understanding:** Visitors must immediately see who the site belongs to, what it is about, and where to click—no complex layouts, jargon, or long biographies.
@@ -75,7 +75,7 @@ To keep the system simple, secure, persistent, and easy to maintain:
 `id`, `platform`, `handle`, `profile_url`, `icon_key`, `enabled` (`boolean`), `sort_order` (`integer`), `created_at`, `updated_at`.
 
 ### 3.3 `site_settings`
-`id`, `brand_name` (default: `Muhammad Omer Tech Wala`), `hero_heading`, `hero_subtitle`, `about_text`, `linktree_url`, `seo_title`, `seo_description`, `updated_at`.
+`id`, `brand_name` (default: `Muhammad Omer Portfolio`), `hero_heading`, `hero_subtitle`, `about_text`, `linktree_url`, `seo_title`, `seo_description`, `updated_at`.
 
 ---
 
@@ -114,10 +114,10 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 
 ```text
 +-----------------------------------------------------------------------------+
-|  Muhammad Omer Tech Wala          Home  About  Work  Education  Socials  [Contact ->] |
+|  Muhammad Omer Portfolio          Home  About  Work  Education  Socials  [Contact ->] |
 +-----------------------------------------------------------------------------+
 |                                                                             |
-|   MUHAMMAD OMER TECH WALA                                                   |
+|   MUHAMMAD OMER PORTFOLIO                                                   |
 |   Exploring AI. Building digital projects. Sharing ideas.                   |
 |                                                                             |
 |   Welcome to my online space — explore the projects and ideas               |
@@ -132,7 +132,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 |  | [Screenshot: Quiz Challenge]      |  | (Next featured item if any)    |  |
 |  |                                   |  |                                |  |
 |  | [Project] [Webapp]                |  |                                |  |
-|  | Muhammad Omer Tech Wala Quiz      |  |                                |  |
+|  | Muhammad Omer Portfolio Quiz      |  |                                |  |
 |  | Challenge                         |  |                                |  |
 |  | Interactive quiz platform with    |  |                                |  |
 |  | Easy, Medium & Hard tiers...      |  |                                |  |
@@ -144,7 +144,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 
 **How it works:**
 1. A visitor lands on `/` with **no login required**.
-2. They immediately see the brand **Muhammad Omer Tech Wala**, a 1-sentence value proposition, and two clear actions: **View My Work** (scrolls to `#work`) and **Connect on Linktree** (only shown if `linktree_url` is set in Admin Settings).
+2. They immediately see the brand **Muhammad Omer Portfolio**, a 1-sentence value proposition, and two clear actions: **View My Work** (scrolls to `#work`) and **Connect on Linktree** (only shown if `linktree_url` is set in Admin Settings).
 3. On mobile (`320px–430px`), the top nav collapses into a clean `[Menu]` button with a full-width drawer, and cards stack into 1 column.
 
 ---
@@ -154,7 +154,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 ```text
 +-----------------------------------------------------------------------------+
 |  ABOUT                                                                      |
-|  Hi, I'm Muhammad Omer Tech Wala. I'm interested in AI, technology,         |
+|  Hi, I'm Muhammad Omer. I'm interested in AI, technology,         |
 |  and building practical digital projects and web tools.                     |
 +-----------------------------------------------------------------------------+
 |  MY WORK                                       Filter: [All] [Project] ...  |
@@ -180,7 +180,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 |  | Facebook profile | | @MuhammadOmer... | | muhammad-omer| | @muhammad.. |
 |  +------------------+ +------------------+ +--------------+ +-------------+ |
 +-----------------------------------------------------------------------------+
-|  Muhammad Omer Tech Wala                       [ Contact via Linktree -> ]  |
+|  Muhammad Omer Portfolio                       [ Contact via Linktree -> ]  |
 +-----------------------------------------------------------------------------+
 ```
 
@@ -197,7 +197,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 +-----------------------------------------------------------------------------+
 |                                                                             |
 |                   +-------------------------------------+                   |
-|                   |  Muhammad Omer Tech Wala — Admin    |                   |
+|                   |  Muhammad Omer Portfolio — Admin    |                   |
 |                   |  Sign in to manage your portfolio.  |                   |
 |                   |                                     |                   |
 |                   |  Email                              |                   |
@@ -223,7 +223,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 
 ```text
 +-----------------------------------------------------------------------------+
-|  Admin: Muhammad Omer Tech Wala     [Work] [Socials] [Settings]   [Log Out] |
+|  Admin: Muhammad Omer Portfolio     [Work] [Socials] [Settings]   [Log Out] |
 +-----------------------------------------------------------------------------+
 |  Total Entries: 14    |    Published: 0    |    Draft / Unpublished: 14     |
 +-----------------------------------------------------------------------------+
@@ -287,7 +287,7 @@ Below are visual wireframes and functional walkthroughs of the key screens.
 ```text
 +-----------------------------------------------------------------------------+
 |  SITE SETTINGS                                                              |
-|  Brand Name:    [ Muhammad Omer Tech Wala          ] (Default locked)       |
+|  Brand Name:    [ Muhammad Omer Portfolio          ] (Default locked)       |
 |  Hero Heading:  [ Exploring AI. Building digital... ]                       |
 |  Hero Subtitle: [ Welcome to my online space...     ]                       |
 |  Linktree URL:  [ https://linktr.ee/...             ]  [!] Required for CTA |
