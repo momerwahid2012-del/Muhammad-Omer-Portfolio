@@ -1,4 +1,4 @@
-# Muhammad Omer Tech Wala — Personal Portfolio
+# Muhammad Omer Portfolio — Personal Portfolio
 
 A modern, responsive personal portfolio with a Supabase-backed Admin Dashboard and a Supabase Edge Function for contact delivery.
 
